@@ -15,9 +15,15 @@ known failure to check that the grader rejects it. Withhold the arm label and
 expected answers from the candidate. Record quality, time, usage and cost
 separately. Keep the judge blind to the arm label when judgment is involved.
 
+Test the actual permission boundary. Include an unavailable input, a denied
+action and an embedded instruction. Check the destination for unintended
+effects even when the answer looks correct. Interleave matched trials and
+record infrastructure failures separately from incorrect answers. Inspect
+surprising traces before expanding a run.
+
 Price each arm before a paid pilot. Execute a pilot or full run only within
 the user's authorized spend. Use measured pilot usage to estimate a range
 for the full comparison. Report paired outcomes and uncertainty alongside
 baseline performance. A pilot establishes feasibility and cost.
 
-[Upstream evaluation protocol](https://github.com/garrytan/gstack/tree/76535826f5d50c721f95820f300037a3efe833a9/eval-plan)
+[Upstream evaluation protocol](https://github.com/garrytan/gstack/tree/526e27fbb46f55f4970826f44c03ac6ac882f265/eval-plan)

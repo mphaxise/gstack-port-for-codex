@@ -6,20 +6,17 @@ This repository started as a port of [GStack](https://github.com/garrytan/gstack
 
 | Layer | What it contributes | Current registry |
 | --- | --- | ---: |
-| **GStack** | Planning, design, review, debugging, QA, release, and engineering workflows | [58 ports](data/skill-map.json) |
+| **GStack** | Planning, design, review, debugging, QA, release, and engineering workflows | [63 ports](data/skill-map.json) |
 | **GBrain** | Capture, research, ingestion, daily operations, local memory, and knowledge maintenance | [55 ports](data/gbrain-skill-map.json) |
 | **Praneet extensions** | Responsible design, accessibility, research synthesis, design leadership, market judgment, and outcome learning | [7 extensions](data/praneet-skill-map.json) |
 | **Impeccable integration** | Project-aware design quality, optional deterministic checks, critique evidence, and external live-mode routing | [capability map](data/impeccable-capability-map.json) |
 
 ## What changed from upstream
 
-This is an adapted port. The August 8 reconciliation covered all
-108 canonical GStack and GBrain packages and all 109 mapped source lineages
-through GStack `94993f7` and GBrain `0b47afb`. `skillify` retains both upstream
-lineages without creating a duplicate installed skill. The GStack registry also
-retains the local `gstack` router and `checkpoint` compatibility skill.
-
-The [November upstream review](docs/upstream-freshness-2026-11-17.md) adds four workflows and updates both upgrade skills. The registry records the reviewed revision for each adoption.
+The [December 12 review](docs/astra-63.md) adds five GStack workflows,
+updates GBrain retrieval and correction handling, and checks the definitions
+that Codex actually loads. The two upstream maps now cover 117 distinct
+packages. Both track `skillify` through one installed definition.
 
 - **Codex-native skills:** upstream commands were rewritten as focused `SKILL.md` workflows with Codex-oriented invocation and outputs.
 - **Explicit runtime boundaries:** browser, automation, subagent, permission, and external-tool dependencies carry specific availability labels.
@@ -41,21 +38,21 @@ The Praneet layer changes what the system checks and how it makes recommendation
 - [`startup-memo`](skills/startup-memo/SKILL.md) and [`market-map`](skills/market-map/SKILL.md) combine founder judgment with user impact, ethics, and social consequences.
 - [`outcome-memory`](skills/outcome-memory/SKILL.md) compares recommendations with real results so future judgment can improve from measured outcomes.
 
-The router also uses a chief-of-staff selection pattern: consider the skills that could add leverage, then deliberately pare them down to the smallest useful set. That favors judgment over process for its own sake.
-
 ## Try it
 
-Install the planning and engineering workflow layer with the checked-in installer:
+Choose one bundle. The `ports` bundle contains the GStack and GBrain
+packages. The smaller `core` bundle covers common engineering tasks.
+The `extensions` bundle contains the seven additional review workflows.
+The `all` bundle also includes the local router and design-quality integration.
 
 ```bash
-python3 scripts/install_skills.py --bundle core
+python3 scripts/install_skills.py --bundle ports
+python3 scripts/check_skill_catalog.py --bundle ports
 ```
 
-Install the public Praneet extensions separately when they are useful:
-
-```bash
-python3 scripts/install_skills.py --bundle extensions
-```
+The second command checks the active Codex definitions against this
+checkout. See the [upgrade guide](docs/astra-63.md) for mixed installations
+and the renamed GBrain authoring skill.
 
 Use `--dest PATH` to install into a project or test directory. The default is
 the official Codex user-skill location, `~/.agents/skills`. Existing skills are
@@ -148,9 +145,8 @@ Current Codex behavior is checked against the official Codex manual before compa
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
 - GStack and GBrain adaptations use their MIT-licensed sources. Impeccable-derived guidance retains Apache-2.0 attribution. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
-The [upstream freshness record](docs/upstream-freshness-2026-08-08.md) separates
-the last reviewed source commits from the conservative baselines used by the
-drift checker.
+The [December review](docs/astra-63.md) records the latest selected updates.
+The [August review](docs/upstream-freshness-2026-08-08.md) records the baseline for earlier ports.
 
 - GStack conservative runtime baseline: `2aa745cb0e4331d683e727ec77385d04cdbb45a2`; all mapped skills were reviewed through `94993f74012782fd94416dd44b8314f6363a13a4` on August 8.
 - GBrain conservative runtime baseline: `b7e3005b5b3f1b54082f9c5990482ebf81a4a807`; all mapped skills were reviewed through `0b47afbf402a4e27a648bb9d131ce584461461ea` on August 8.

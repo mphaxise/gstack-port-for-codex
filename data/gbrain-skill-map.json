@@ -4,8 +4,8 @@
     "repo": "https://github.com/garrytan/gbrain",
     "license": "MIT",
     "commit": "b7e3005b5b3f1b54082f9c5990482ebf81a4a807",
-    "latest_checked_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
-    "latest_checked_at": "2026-11-17",
+    "latest_checked_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+    "latest_checked_at": "2026-12-12",
     "skill_parity_commit": "5008b287e47bf791132eedfebf66bdef11e9398c",
     "skill_reviewed_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea"
   },
@@ -29,11 +29,12 @@
       "status": "ported",
       "port_kind": "workflow-adapted",
       "summary": "Brain-grounded question answering over the local Codex brain substrate.",
-      "notes": "Adapted into file-backed search and page reads using the local `brain/` corpus plus deterministic helper scripts.",
+      "notes": "Reports degraded retrieval and checks the intended corpus before interpreting an empty result.",
       "source_files": [
         "query/SKILL.md"
       ],
-      "source_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea"
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5"
     },
     {
       "upstream_slug": "maintain",
@@ -125,11 +126,12 @@
       "status": "ported",
       "port_kind": "workflow-adapted",
       "summary": "Brain-first read-enrich-write operating loop.",
-      "notes": "Adapted into an explicit workflow over the local `brain/` corpus using search, write, backlink, and citation helpers.",
+      "notes": "Checks authorization, citations and stale compiled context after a correction. File-backed operations remain explicit.",
       "source_files": [
         "brain-ops/SKILL.md"
       ],
-      "source_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea"
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5"
     },
     {
       "upstream_slug": "idea-ingest",
@@ -193,15 +195,16 @@
     },
     {
       "upstream_slug": "skill-creator",
-      "codex_slug": "skill-creator",
+      "codex_slug": "gbrain-skill-creator",
       "status": "ported",
       "port_kind": "workflow-adapted",
       "summary": "Structured skill-authoring workflow for expanding the GBrain port cleanly.",
-      "notes": "Updates the registry and docs instead of the upstream manifest-plus-resolver pair.",
+      "notes": "Namespaces the GBrain authoring workflow in Codex and keeps draft, check and activation distinct.",
       "source_files": [
-        "skill-creator/SKILL.md"
+        "gbrain-skill-creator/SKILL.md"
       ],
-      "source_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea"
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5"
     },
     {
       "upstream_slug": "daily-task-manager",
@@ -534,12 +537,13 @@
       "codex_slug": "skillpack-check",
       "status": "ported",
       "port_kind": "native",
-      "source_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "summary": "Health report for the combined local GStack and GBrain skillpack.",
-      "notes": "Ports skillpack doctor behavior to repo validation, tests, upstream coverage, local installs, and brain health checks; refreshed for the June 26 Codex install and drift-check pass.",
+      "notes": "Checks active Codex packages against source and inspects corpus health without creating directories.",
       "source_files": [
         "skillpack-check/SKILL.md"
-      ]
+      ],
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5"
     },
     {
       "upstream_slug": "skillpack-harvest",
@@ -606,13 +610,13 @@
       "codex_slug": "gbrain-upgrade",
       "status": "ported",
       "port_kind": "workflow-adapted",
-      "source_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "summary": "Safe upstream gbrain CLI upgrade workflow with hardcoded commands and local validation.",
-      "notes": "Keeps upgrade markers non-executable and separates upstream CLI upgrades from this repo local substrate.",
+      "notes": "Checks build skew, supervisor ownership and actual tool availability after startup.",
       "source_files": [
         "gbrain-upgrade/SKILL.md"
       ],
-      "reviewed_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31"
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5"
     },
     {
       "upstream_slug": "idea-lineage",
@@ -655,10 +659,10 @@
       "codex_slug": "fact-check",
       "status": "ported",
       "port_kind": "workflow-adapted",
-      "source_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
-      "reviewed_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "summary": "Trace public and private claims to primary evidence and independently reproduce data-derived results.",
-      "notes": "Trace public and private claims to primary evidence and independently reproduce data-derived results.",
+      "notes": "Requires source revision, locator and complete evidence checks before reporting a verified claim.",
       "source_files": [
         "fact-check/SKILL.md"
       ]
@@ -668,10 +672,10 @@
       "codex_slug": "resolve-before-asking",
       "status": "ported",
       "port_kind": "workflow-adapted",
-      "source_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
-      "reviewed_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "summary": "Resolve ambiguous identities inside authorized sources and ask with a supported hypothesis when needed.",
-      "notes": "Resolve ambiguous identities inside authorized sources and ask with a supported hypothesis when needed.",
+      "notes": "Preserves the source lookup sequence and asks with evidence when a conflict remains.",
       "source_files": [
         "resolve-before-asking/SKILL.md"
       ]

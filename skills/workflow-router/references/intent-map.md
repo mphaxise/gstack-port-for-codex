@@ -13,7 +13,16 @@ Use this table when a natural-language request could map to several skills.
 | "Review accessibility" | `accessibility-review` | `design-review` |
 | "Run a CDO-level design leadership review" | `design-leadership-review` | `responsible-design-review` |
 | "Critique the developer experience before we build it" | `plan-devex-review` | `plan-eng-review` |
-| "Why is this broken?" or "Debug this" | `investigate` | `review` |
+| "Verify this change" | `build-check` | `review` |
+| "What slows CI down?" | `ci-audit` | none |
+| "Test this API offline" | `digital-twin` | `build-check` |
+| "Migrate this engine in stages" | `port` | `build-check` |
+| "Measure this visual reference" | `design-taste` | `design-quality` |
+| "Animate this control" | `design-motion` | `accessibility-review` |
+| "Compare two prompts" | `eval-plan` | none |
+| "Create a GBrain skill" | `gbrain-skill-creator` | `skillpack-check` |
+| "Check the claims in this draft" | `fact-check` | none |
+| "Which person does this name refer to?" | `resolve-before-asking` | none |
 | "Audit the live design" | `design-review` | `qa` |
 | "QA this iOS app" | `ios-qa` | `ios-fix` |
 | "Fix this iOS bug" | `ios-fix` | `ios-qa` |
@@ -67,10 +76,8 @@ Use this table when a natural-language request could map to several skills.
 | "Resume where we left off" | `context-restore` | `query` |
 | "Produce or publish a report" | `reports` | `publish` |
 
-## Selection Notes
+## Selection notes
 
-- Start generously: identify all plausible skills before choosing.
-- Then apply a chief-of-staff filter: decide which skills actually improve the task given the user's context, stakes, repetition, and desired output.
-- Prefer the first skill alone when it fully covers the request.
-- Add the follow-on skill only when the task naturally moves into that second stage.
-- If the user explicitly names a skill, honor that instead of overriding it with this map.
+Start with the user's requested outcome. Choose a follow-on only when the
+task requires the extra step and its permissions. A report or review can
+finish with findings alone.

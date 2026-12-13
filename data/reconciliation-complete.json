@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "milestone": "complete",
-  "reviewed_at": "2026-11-17",
+  "reviewed_at": "2026-12-12",
   "policy": {
     "minimum_current_upstream_retention_percent": 50.0
   },
@@ -383,8 +383,8 @@
       "source_name": "gbrain",
       "upstream_path": "skills/brain-ops/SKILL.md",
       "local_path": "skills/brain-ops/SKILL.md",
-      "adopted_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
-      "reviewed_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -392,14 +392,14 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "40553ad3bf0f27fc8363b69bec3ef89ae0ea0d9290de8d1efbaa0c532c2a9590",
-        "current_upstream_sha256": "40553ad3bf0f27fc8363b69bec3ef89ae0ea0d9290de8d1efbaa0c532c2a9590",
-        "local_sha256": "e727b70ad9881def1773292835ca88a8c54632cb4407f3d1cfe74b584a856618"
+        "adopted_source_sha256": "90e75d27154a05452452ea62c1a6eb9e8f087cac29638b390bd76f9a1862205e",
+        "current_upstream_sha256": "90e75d27154a05452452ea62c1a6eb9e8f087cac29638b390bd76f9a1862205e",
+        "local_sha256": "fca2270e48b40f5bead8072f7b98f31180264da960722e11fa38a07d8310e04b"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 2.4,
-        "current_upstream_percent": 2.4
+        "adopted_source_percent": 2.19,
+        "current_upstream_percent": 2.19
       },
       "intentional_removals": [
         {
@@ -408,7 +408,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapted into an explicit workflow over the local `brain/` corpus using search, write, backlink, and citation helpers."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Checks authorization, citations and stale compiled context after a correction. File-backed operations remain explicit."
         }
       ],
       "companion_resources": [],
@@ -417,7 +417,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Adapted into an explicit workflow over the local `brain/` corpus using search, write, backlink, and citation helpers. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Checks authorization, citations and stale compiled context after a correction. File-backed operations remain explicit. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -609,6 +609,51 @@
       }
     },
     {
+      "canonical_id": "skill:build-check",
+      "source_name": "gstack",
+      "upstream_path": "build-check/SKILL.md",
+      "local_path": "skills/build-check/SKILL.md",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "21b42a17e5b11f05e046e58d0bd8904499c32155e91ed580b9a928f02ecdbbaa",
+        "current_upstream_sha256": "21b42a17e5b11f05e046e58d0bd8904499c32155e91ed580b9a928f02ecdbbaa",
+        "local_sha256": "8c7ee87a942a25c08b9efe17e63083d3d8742d9cee22093d893bfcca6ad83ffd"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 2.52,
+        "current_upstream_percent": 2.52
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keeps command discovery, trust boundaries and bounded retries. Uses repository checks when the upstream runner is absent."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Keeps command discovery, trust boundaries and bounded retries. Uses repository checks when the upstream runner is absent. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
       "canonical_id": "skill:canary",
       "source_name": "gstack",
       "upstream_path": "canary/SKILL.md",
@@ -783,6 +828,51 @@
       ],
       "decision": "adopted",
       "decision_reason": "Uses timestamped reports or equivalent durable artifacts to capture branch state, open questions, and next actions for clean resumption. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:ci-audit",
+      "source_name": "gstack",
+      "upstream_path": "ci-audit/SKILL.md",
+      "local_path": "skills/ci-audit/SKILL.md",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "runtime-heavy",
+      "hashes": {
+        "adopted_source_sha256": "51016e1668956bfd7ebe2979220d0c9f921c0e27210e95e293c52f67ea0eba61",
+        "current_upstream_sha256": "51016e1668956bfd7ebe2979220d0c9f921c0e27210e95e293c52f67ea0eba61",
+        "local_sha256": "88edd94ca0301a98dc707ccbcf9298034212f73f28c1e21cb09a2f0032e37a92"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 3.16,
+        "current_upstream_percent": 3.16
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Separates static findings, timed observations and billed costs. Requires authorized GitHub data for runtime claims."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Separates static findings, timed observations and billed costs. Requires authorized GitHub data for runtime claims. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1471,8 +1561,8 @@
       "source_name": "gstack",
       "upstream_path": "design-motion/SKILL.md",
       "local_path": "skills/design-motion/SKILL.md",
-      "adopted_commit": "76535826f5d50c721f95820f300037a3efe833a9",
-      "reviewed_commit": "76535826f5d50c721f95820f300037a3efe833a9",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -1480,14 +1570,14 @@
       ],
       "host_coupling": "runtime-heavy",
       "hashes": {
-        "adopted_source_sha256": "884606e71c7fe04faa93863b69450673570a8f88ecbad71e3f7fdf9c9d903263",
-        "current_upstream_sha256": "884606e71c7fe04faa93863b69450673570a8f88ecbad71e3f7fdf9c9d903263",
-        "local_sha256": "da745ed9ab02cf32e552ba63381b9c5f436c5e27452c600f59cff769723d0863"
+        "adopted_source_sha256": "c046723dd762e988fb3edb0b2a949f9d2065723dbac29f140b311f1de31dc22d",
+        "current_upstream_sha256": "c046723dd762e988fb3edb0b2a949f9d2065723dbac29f140b311f1de31dc22d",
+        "local_sha256": "a157b91adeb1b6b4284d550948ee81b376f09e015021a727edf2f8a0c20d0a77"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 1.62,
-        "current_upstream_percent": 1.62
+        "adopted_source_percent": 1.89,
+        "current_upstream_percent": 1.89
       },
       "intentional_removals": [
         {
@@ -1496,7 +1586,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Match an approved still, verify the rest and loop frames, and report the actual export."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Distinguishes product interactions from exported loops and checks motion interruptions and accessibility."
         }
       ],
       "companion_resources": [],
@@ -1505,7 +1595,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Match an approved still, verify the rest and loop frames, and report the actual export. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Distinguishes product interactions from exported loops and checks motion interruptions and accessibility. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1602,6 +1692,51 @@
       }
     },
     {
+      "canonical_id": "skill:design-taste",
+      "source_name": "gstack",
+      "upstream_path": "design-taste/SKILL.md",
+      "local_path": "skills/design-taste/SKILL.md",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "runtime-heavy",
+      "hashes": {
+        "adopted_source_sha256": "ba528ce8f0a07ce31c8586e2235966e01566d71940596db13b59cd4c59be188b",
+        "current_upstream_sha256": "ba528ce8f0a07ce31c8586e2235966e01566d71940596db13b59cd4c59be188b",
+        "local_sha256": "79f4abe218f3d77fc7b93f6b5f275b20dd0d0e07cb0c7984bed3227ca6e6e363"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 2.65,
+        "current_upstream_percent": 2.65
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Uses available visual inspection tools and preserves the target layout, accessibility rules and approved design tokens."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Uses available visual inspection tools and preserves the target layout, accessibility rules and approved design tokens. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
       "canonical_id": "skill:devex-review",
       "source_name": "gstack",
       "upstream_path": "devex-review/SKILL.md",
@@ -1686,6 +1821,51 @@
       ],
       "decision": "reviewed-deferred",
       "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:digital-twin",
+      "source_name": "gstack",
+      "upstream_path": "digital-twin/SKILL.md",
+      "local_path": "skills/digital-twin/SKILL.md",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "runtime-heavy",
+      "hashes": {
+        "adopted_source_sha256": "c4f1a12f4d8fe861c8348c973b6fbf70a5d97ff1bc0bfc1e5830170fcc7194a5",
+        "current_upstream_sha256": "c4f1a12f4d8fe861c8348c973b6fbf70a5d97ff1bc0bfc1e5830170fcc7194a5",
+        "local_sha256": "ad1657057bad4259a929b33a5548926eb321b2ed7396f1e74268a3e19f1a1c31"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 3.12,
+        "current_upstream_percent": 3.12
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Checks replay, timeouts and observed effects. The upstream receipt tool requires a separate installation."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Checks replay, timeouts and observed effects. The upstream receipt tool requires a separate installation. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1797,7 +1977,7 @@
       "hashes": {
         "adopted_source_sha256": "9d42d6a5f61bba30cb47400db58927c501cd89e5cc3241b5218d7962d1a68804",
         "current_upstream_sha256": "9d42d6a5f61bba30cb47400db58927c501cd89e5cc3241b5218d7962d1a68804",
-        "local_sha256": "d2c19fb5fad6137dd7b54793bc3d0e3a53464b36710dca512c525fe56542fdc3"
+        "local_sha256": "184a5a97049bd8f94a4a3ce492a462896360707638b04ed879b9adc0fb9e3777"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
@@ -1876,8 +2056,8 @@
       "source_name": "gstack",
       "upstream_path": "eval-plan/SKILL.md",
       "local_path": "skills/eval-plan/SKILL.md",
-      "adopted_commit": "76535826f5d50c721f95820f300037a3efe833a9",
-      "reviewed_commit": "76535826f5d50c721f95820f300037a3efe833a9",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -1885,54 +2065,9 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "c5b44df01d246593af0adb7833f3c65bffcfd2cb1c8c2f959b217ec9faf4533d",
-        "current_upstream_sha256": "c5b44df01d246593af0adb7833f3c65bffcfd2cb1c8c2f959b217ec9faf4533d",
-        "local_sha256": "2b669c191aaa9205e6440b567c1a8bec0cd4af644b9f978b1944e0dee9d9c569"
-      },
-      "retention": {
-        "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 0.97,
-        "current_upstream_percent": 0.97
-      },
-      "intentional_removals": [
-        {
-          "category": "runtime-specific-invocation",
-          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
-        },
-        {
-          "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Preregister model or skill comparisons, exercise the grader, and estimate full-run cost from a pilot."
-        }
-      ],
-      "companion_resources": [],
-      "validation": [
-        "python3 scripts/check_engineering_milestone.py",
-        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
-      ],
-      "decision": "adopted",
-      "decision_reason": "Preregister model or skill comparisons, exercise the grader, and estimate full-run cost from a pilot. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
-      "adaptation_approval": {
-        "status": "approved",
-        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
-      }
-    },
-    {
-      "canonical_id": "skill:fact-check",
-      "source_name": "gbrain",
-      "upstream_path": "skills/fact-check/SKILL.md",
-      "local_path": "skills/fact-check/SKILL.md",
-      "adopted_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
-      "reviewed_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
-      "classifications": [
-        "host-adapted",
-        "condensed",
-        "intentionally-removed"
-      ],
-      "host_coupling": "codex-adapter",
-      "hashes": {
-        "adopted_source_sha256": "49f0d356eee44541eddbc9cd501dc36707d417d84ca10446c0d315321f259674",
-        "current_upstream_sha256": "49f0d356eee44541eddbc9cd501dc36707d417d84ca10446c0d315321f259674",
-        "local_sha256": "1165315f4b3b32d0257348fe41567f62243cb17aae372b93304a9f2a30098f4a"
+        "adopted_source_sha256": "32bfdef11f5a8a276bdaf94322d8fdaef3ab7fa1bd591a920c7914f6a011be6e",
+        "current_upstream_sha256": "32bfdef11f5a8a276bdaf94322d8fdaef3ab7fa1bd591a920c7914f6a011be6e",
+        "local_sha256": "833555309be683abfbe84b8a973f41bdd16d7d51a05056cebcb3cd72649b3289"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
@@ -1946,7 +2081,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Trace public and private claims to primary evidence and independently reproduce data-derived results."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adds paired trials, an adverse-input control and separate infrastructure failure accounting."
         }
       ],
       "companion_resources": [],
@@ -1955,7 +2090,52 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Trace public and private claims to primary evidence and independently reproduce data-derived results. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Adds paired trials, an adverse-input control and separate infrastructure failure accounting. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:fact-check",
+      "source_name": "gbrain",
+      "upstream_path": "skills/fact-check/SKILL.md",
+      "local_path": "skills/fact-check/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "f7f5532e0b07350bb5871ce178c640a7c39e7f0924eeb70440d627642742341a",
+        "current_upstream_sha256": "f7f5532e0b07350bb5871ce178c640a7c39e7f0924eeb70440d627642742341a",
+        "local_sha256": "3be9bfdeb9a9a6e0148ec8b778ec994d5a4ca0a4b0b3fcac40926ed1d907e3cf"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 2.03,
+        "current_upstream_percent": 2.03
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Requires source revision, locator and complete evidence checks before reporting a verified claim."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Requires source revision, locator and complete evidence checks before reporting a verified claim. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2142,12 +2322,12 @@
       }
     },
     {
-      "canonical_id": "skill:gbrain-upgrade",
+      "canonical_id": "skill:gbrain-skill-creator",
       "source_name": "gbrain",
-      "upstream_path": "skills/gbrain-upgrade/SKILL.md",
-      "local_path": "skills/gbrain-upgrade/SKILL.md",
-      "adopted_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
-      "reviewed_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
+      "upstream_path": "skills/skill-creator/SKILL.md",
+      "local_path": "skills/gbrain-skill-creator/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -2155,14 +2335,14 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "84532557d02350a3bf7113e823e36cf9ccc790fcf97c76b548c9149e99c3176b",
-        "current_upstream_sha256": "84532557d02350a3bf7113e823e36cf9ccc790fcf97c76b548c9149e99c3176b",
-        "local_sha256": "c5ddfccfde596cf31f49bf6d46bb136ec23df135ed6d25e6baff0a8a076e55a1"
+        "adopted_source_sha256": "15787595b041931588f093c9e719221a367d7d3bbdb5dd5cea4ea23ecaf92ed3",
+        "current_upstream_sha256": "15787595b041931588f093c9e719221a367d7d3bbdb5dd5cea4ea23ecaf92ed3",
+        "local_sha256": "c4b61a660dc020edfb9835f886d76a265402be0628155afe13ed3154bcce33b5"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 1.91,
-        "current_upstream_percent": 1.91
+        "adopted_source_percent": 2.53,
+        "current_upstream_percent": 2.53
       },
       "intentional_removals": [
         {
@@ -2171,7 +2351,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keeps upgrade markers non-executable and separates upstream CLI upgrades from this repo local substrate."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Namespaces the GBrain authoring workflow in Codex and keeps draft, check and activation distinct."
         }
       ],
       "companion_resources": [],
@@ -2180,7 +2360,52 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Keeps upgrade markers non-executable and separates upstream CLI upgrades from this repo local substrate. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Namespaces the GBrain authoring workflow in Codex and keeps draft, check and activation distinct. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:gbrain-upgrade",
+      "source_name": "gbrain",
+      "upstream_path": "skills/gbrain-upgrade/SKILL.md",
+      "local_path": "skills/gbrain-upgrade/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "790ed82b53f7146d10c65a08fe1f480af4426b150cbe728f5219abf0ef8a71e0",
+        "current_upstream_sha256": "790ed82b53f7146d10c65a08fe1f480af4426b150cbe728f5219abf0ef8a71e0",
+        "local_sha256": "120731d29d48dcb9a41968a1a7b866c2a86df2be2dd333ddb9a63396c41699b9"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.88,
+        "current_upstream_percent": 1.88
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Checks build skew, supervisor ownership and actual tool availability after startup."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Checks build skew, supervisor ownership and actual tool availability after startup. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2191,8 +2416,8 @@
       "source_name": "gstack",
       "upstream_path": "SKILL.md",
       "local_path": "skills/gstack/SKILL.md",
-      "adopted_commit": "94993f74012782fd94416dd44b8314f6363a13a4",
-      "reviewed_commit": "94993f74012782fd94416dd44b8314f6363a13a4",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -2200,14 +2425,14 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "b77bab43d1db15b6019f34506a204bca9f5e9632d314b70075c26fd07b13b173",
-        "current_upstream_sha256": "b77bab43d1db15b6019f34506a204bca9f5e9632d314b70075c26fd07b13b173",
-        "local_sha256": "93ace6aa83f374a3dc124dd5c92fdd928cb85e303be2854b23c9650a4bab41b2"
+        "adopted_source_sha256": "c26acb34343652f411cc0b0ea9641f70b963f765e9f1459ad4a2cef08f5ba5fa",
+        "current_upstream_sha256": "c26acb34343652f411cc0b0ea9641f70b963f765e9f1459ad4a2cef08f5ba5fa",
+        "local_sha256": "6152a5307dcb963ddb9f61c63b5230c5ddd908d81cad4332e7f372eb8eb621de"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 0.62,
-        "current_upstream_percent": 0.62
+        "adopted_source_percent": 1.72,
+        "current_upstream_percent": 1.72
       },
       "intentional_removals": [
         {
@@ -2216,7 +2441,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the upstream root router intent while dropping Claude-specific preambles, telemetry, and skill path checks."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Routes the five December workflows directly while keeping legacy local reviews available."
         }
       ],
       "companion_resources": [],
@@ -2225,7 +2450,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Ports the upstream root router intent while dropping Claude-specific preambles, telemetry, and skill path checks. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Routes the five December workflows directly while keeping legacy local reviews available. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2236,8 +2461,8 @@
       "source_name": "gstack",
       "upstream_path": "gstack-upgrade/SKILL.md",
       "local_path": "skills/gstack-upgrade/SKILL.md",
-      "adopted_commit": "76535826f5d50c721f95820f300037a3efe833a9",
-      "reviewed_commit": "76535826f5d50c721f95820f300037a3efe833a9",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -2245,14 +2470,14 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "a00d17470099192459e2cbae1f7c7b55b95a9d30b6f16e06e19ebc0e47d8d4fd",
-        "current_upstream_sha256": "a00d17470099192459e2cbae1f7c7b55b95a9d30b6f16e06e19ebc0e47d8d4fd",
-        "local_sha256": "194dbcfdb6d6ece8f56da997479c27169f742ec7e89a3324061c758404e049da"
+        "adopted_source_sha256": "55afd03a66374101ae031da1b09fdae1917a329e38c9cda17b5a9b071d9dbf0f",
+        "current_upstream_sha256": "55afd03a66374101ae031da1b09fdae1917a329e38c9cda17b5a9b071d9dbf0f",
+        "local_sha256": "0e68bcd4b372939042e810a9d7b5cee0d540479ee464bc42a5080cdf5f3ab348"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 0.85,
-        "current_upstream_percent": 0.85
+        "adopted_source_percent": 0.86,
+        "current_upstream_percent": 0.86
       },
       "intentional_removals": [
         {
@@ -2261,7 +2486,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Refreshes the checkout or local install, then revalidates so upgrades are explicit and trustworthy; refreshed for the June 26 Codex host audit."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Resolves the actual checkout, release channel, lean loadout and active Codex definitions before claiming an upgrade."
         }
       ],
       "companion_resources": [],
@@ -2270,7 +2495,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Refreshes the checkout or local install, then revalidates so upgrades are explicit and trustworthy; refreshed for the June 26 Codex host audit. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Resolves the actual checkout, release channel, lean loadout and active Codex definitions before claiming an upgrade. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3634,6 +3859,51 @@
       }
     },
     {
+      "canonical_id": "skill:port",
+      "source_name": "gstack",
+      "upstream_path": "port/SKILL.md",
+      "local_path": "skills/port/SKILL.md",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "7833d767b279f11f9a00e5e95735d572b1b850637f1655cdc2f642ace0590e19",
+        "current_upstream_sha256": "7833d767b279f11f9a00e5e95735d572b1b850637f1655cdc2f642ace0590e19",
+        "local_sha256": "24d4afed1a01ec1d23f52716ab80797256cce049b4d7c7b83acf9530ea11295c"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 2.56,
+        "current_upstream_percent": 2.56
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Compares fixtures and side effects, checks base drift and separates inspection from integration actions."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Compares fixtures and side effects, checks base drift and separates inspection from integration actions. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
       "canonical_id": "skill:publish",
       "source_name": "gbrain",
       "upstream_path": "skills/publish/SKILL.md",
@@ -3776,8 +4046,8 @@
       "source_name": "gbrain",
       "upstream_path": "skills/query/SKILL.md",
       "local_path": "skills/query/SKILL.md",
-      "adopted_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
-      "reviewed_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -3785,14 +4055,14 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "e155a08049984c524b838988ba456d16ccedf162442160f6ba66bfd97cd5208e",
-        "current_upstream_sha256": "e155a08049984c524b838988ba456d16ccedf162442160f6ba66bfd97cd5208e",
-        "local_sha256": "40537124d4776423a186a477e43b91d9dc4799694ebe4e75a40542f10a438020"
+        "adopted_source_sha256": "81f1f4d8d18a364bc5d90c65cc731f73e77be6c28dc86797aaebfad7430e552d",
+        "current_upstream_sha256": "81f1f4d8d18a364bc5d90c65cc731f73e77be6c28dc86797aaebfad7430e552d",
+        "local_sha256": "4239e4f3d23cdc807ddd7800c2d38c0392d4b9baeb85557035ce6cd8d229933e"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 2.4,
-        "current_upstream_percent": 2.4
+        "adopted_source_percent": 1.6,
+        "current_upstream_percent": 1.6
       },
       "intentional_removals": [
         {
@@ -3801,7 +4071,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapted into file-backed search and page reads using the local `brain/` corpus plus deterministic helper scripts."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Reports degraded retrieval and checks the intended corpus before interpreting an empty result."
         }
       ],
       "companion_resources": [],
@@ -3810,7 +4080,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Adapted into file-backed search and page reads using the local `brain/` corpus plus deterministic helper scripts. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Reports degraded retrieval and checks the intended corpus before interpreting an empty result. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3911,8 +4181,8 @@
       "source_name": "gbrain",
       "upstream_path": "skills/resolve-before-asking/SKILL.md",
       "local_path": "skills/resolve-before-asking/SKILL.md",
-      "adopted_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
-      "reviewed_commit": "a64fb58b9d407f4ee412249dbf4660b158f55f31",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -3920,14 +4190,14 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "ba5aa2ce7bf45116052625eb14fe90f0cc807b4b1490a4646b1cee11b888e897",
-        "current_upstream_sha256": "ba5aa2ce7bf45116052625eb14fe90f0cc807b4b1490a4646b1cee11b888e897",
-        "local_sha256": "20d760d87afe36795aac64b2b55e3acba3c56924f92148c5228f7fbe0c660d16"
+        "adopted_source_sha256": "4cfe1c37f762d003c15144f44a4ef922c376c3f57450c4beca133ea91e19ce5d",
+        "current_upstream_sha256": "4cfe1c37f762d003c15144f44a4ef922c376c3f57450c4beca133ea91e19ce5d",
+        "local_sha256": "febe448ffffb8915e121d86e91455ca1eeace30a776d6b9cc3795cdde0f86b16"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 1.22,
-        "current_upstream_percent": 1.22
+        "adopted_source_percent": 1.23,
+        "current_upstream_percent": 1.23
       },
       "intentional_removals": [
         {
@@ -3936,7 +4206,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Resolve ambiguous identities inside authorized sources and ask with a supported hypothesis when needed."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Preserves the source lookup sequence and asks with evidence when a conflict remains."
         }
       ],
       "companion_resources": [],
@@ -3945,7 +4215,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Resolve ambiguous identities inside authorized sources and ask with a supported hypothesis when needed. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Preserves the source lookup sequence and asks with evidence when a conflict remains. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4458,51 +4728,6 @@
       }
     },
     {
-      "canonical_id": "skill:skill-creator",
-      "source_name": "gbrain",
-      "upstream_path": "skills/skill-creator/SKILL.md",
-      "local_path": "skills/skill-creator/SKILL.md",
-      "adopted_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
-      "reviewed_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
-      "classifications": [
-        "host-adapted",
-        "condensed",
-        "intentionally-removed"
-      ],
-      "host_coupling": "codex-adapter",
-      "hashes": {
-        "adopted_source_sha256": "4a11f8935d4214b21b4664a5c0c03149733731020ec0d5d09dc9fd8c40bd92f6",
-        "current_upstream_sha256": "4a11f8935d4214b21b4664a5c0c03149733731020ec0d5d09dc9fd8c40bd92f6",
-        "local_sha256": "87fa5cc17bf4e059b060b5a108f1ad172c3c3693779413afe5ebfbeaccb39a81"
-      },
-      "retention": {
-        "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 6.15,
-        "current_upstream_percent": 6.15
-      },
-      "intentional_removals": [
-        {
-          "category": "runtime-specific-invocation",
-          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
-        },
-        {
-          "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Updates the registry and docs instead of the upstream manifest-plus-resolver pair."
-        }
-      ],
-      "companion_resources": [],
-      "validation": [
-        "python3 scripts/check_engineering_milestone.py",
-        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
-      ],
-      "decision": "adopted",
-      "decision_reason": "Updates the registry and docs instead of the upstream manifest-plus-resolver pair. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
-      "adaptation_approval": {
-        "status": "approved",
-        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
-      }
-    },
-    {
       "canonical_id": "skill:skill-optimizer",
       "source_name": "gbrain",
       "upstream_path": "skills/skill-optimizer/SKILL.md",
@@ -4601,8 +4826,8 @@
       "source_name": "gbrain",
       "upstream_path": "skills/skillpack-check/SKILL.md",
       "local_path": "skills/skillpack-check/SKILL.md",
-      "adopted_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
-      "reviewed_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
       "classifications": [
         "host-adapted",
         "condensed",
@@ -4610,14 +4835,14 @@
       ],
       "host_coupling": "codex-adapter",
       "hashes": {
-        "adopted_source_sha256": "3f347ec8b498530a662be212d05f4cd06b205bce5795c2231b6a4cecef149ea0",
-        "current_upstream_sha256": "3f347ec8b498530a662be212d05f4cd06b205bce5795c2231b6a4cecef149ea0",
-        "local_sha256": "deb1b4d42d92997796851496775481b0b9d48eec99b8e05d3b7ec53aca5580a7"
+        "adopted_source_sha256": "0d2d2d201ed72e19b47d7e3743b5bbdfb5c2655d1f34d29447c601fca3908f9e",
+        "current_upstream_sha256": "0d2d2d201ed72e19b47d7e3743b5bbdfb5c2655d1f34d29447c601fca3908f9e",
+        "local_sha256": "2928180a4083cd7bb5ced9b96501d5eff3f696b4415d00c9dbb5585f985d2df4"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
-        "adopted_source_percent": 3.81,
-        "current_upstream_percent": 3.81
+        "adopted_source_percent": 3.39,
+        "current_upstream_percent": 3.39
       },
       "intentional_removals": [
         {
@@ -4626,7 +4851,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports skillpack doctor behavior to repo validation, tests, upstream coverage, local installs, and brain health checks; refreshed for the June 26 Codex install and drift-check pass."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Checks active Codex packages against source and inspects corpus health without creating directories."
         }
       ],
       "companion_resources": [],
@@ -4635,7 +4860,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Ports skillpack doctor behavior to repo validation, tests, upstream coverage, local installs, and brain health checks; refreshed for the June 26 Codex install and drift-check pass. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Checks active Codex packages against source and inspects corpus health without creating directories. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."

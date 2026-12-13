@@ -19,9 +19,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Search the local Codex brain corpus.")
     parser.add_argument("query", help="Search query")
     parser.add_argument("--limit", type=int, default=10, help="Maximum number of hits")
+    parser.add_argument("--brain-root", type=Path, help="Existing file-backed corpus to search")
     args = parser.parse_args()
 
     brain_root = REPO_ROOT / DEFAULT_BRAIN_ROOT
+    if args.brain_root is not None:
+        brain_root = args.brain_root.expanduser()
+        if not brain_root.is_dir():
+            parser.error("The requested brain directory is unavailable")
     hits = search_brain(brain_root, args.query, limit=args.limit)
     print(format_search_hits(hits, brain_root))
     return 0

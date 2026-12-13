@@ -4,8 +4,8 @@
     "repo": "https://github.com/garrytan/gstack",
     "license": "MIT",
     "commit": "2aa745cb0e4331d683e727ec77385d04cdbb45a2",
-    "latest_checked_commit": "76535826f5d50c721f95820f300037a3efe833a9",
-    "latest_checked_at": "2026-11-17",
+    "latest_checked_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+    "latest_checked_at": "2026-12-12",
     "skill_parity_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
     "skill_reviewed_commit": "94993f74012782fd94416dd44b8314f6363a13a4"
   },
@@ -405,13 +405,13 @@
       "codex_slug": "gstack-upgrade",
       "status": "ported",
       "port_kind": "workflow-adapted",
-      "source_commit": "76535826f5d50c721f95820f300037a3efe833a9",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "summary": "Repo and local-skill update workflow for this Codex port package.",
-      "notes": "Refreshes the checkout or local install, then revalidates so upgrades are explicit and trustworthy; refreshed for the June 26 Codex host audit.",
+      "notes": "Resolves the actual checkout, release channel, lean loadout and active Codex definitions before claiming an upgrade.",
       "source_files": [
         "gstack-upgrade/SKILL.md"
       ],
-      "reviewed_commit": "76535826f5d50c721f95820f300037a3efe833a9"
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265"
     },
     {
       "upstream_slug": "codex",
@@ -663,12 +663,13 @@
       "codex_slug": "gstack",
       "status": "ported",
       "port_kind": "workflow-adapted",
-      "source_commit": "94993f74012782fd94416dd44b8314f6363a13a4",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "summary": "Root router for the GStack skill suite adapted to Codex skill dispatch.",
-      "notes": "Ports the upstream root router intent while dropping Claude-specific preambles, telemetry, and skill path checks.",
+      "notes": "Routes the five December workflows directly while keeping legacy local reviews available.",
       "source_files": [
         "gstack/SKILL.md"
-      ]
+      ],
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265"
     },
     {
       "upstream_slug": "diagram",
@@ -699,10 +700,10 @@
       "codex_slug": "eval-plan",
       "status": "ported",
       "port_kind": "workflow-adapted",
-      "source_commit": "76535826f5d50c721f95820f300037a3efe833a9",
-      "reviewed_commit": "76535826f5d50c721f95820f300037a3efe833a9",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "summary": "Preregister model or skill comparisons, exercise the grader, and estimate full-run cost from a pilot.",
-      "notes": "Preregister model or skill comparisons, exercise the grader, and estimate full-run cost from a pilot.",
+      "notes": "Adds paired trials, an adverse-input control and separate infrastructure failure accounting.",
       "source_files": [
         "eval-plan/SKILL.md"
       ]
@@ -712,12 +713,77 @@
       "codex_slug": "design-motion",
       "status": "ported",
       "port_kind": "runtime-aware",
-      "source_commit": "76535826f5d50c721f95820f300037a3efe833a9",
-      "reviewed_commit": "76535826f5d50c721f95820f300037a3efe833a9",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
       "summary": "Match an approved still, verify the rest and loop frames, and report the actual export.",
-      "notes": "Match an approved still, verify the rest and loop frames, and report the actual export.",
+      "notes": "Distinguishes product interactions from exported loops and checks motion interruptions and accessibility.",
       "source_files": [
         "design-motion/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "build-check",
+      "codex_slug": "build-check",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "summary": "Run declared checks and verify a fix on the final tree.",
+      "notes": "Keeps command discovery, trust boundaries and bounded retries. Uses repository checks when the upstream runner is absent.",
+      "source_files": [
+        "build-check/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "ci-audit",
+      "codex_slug": "ci-audit",
+      "status": "ported",
+      "port_kind": "runtime-aware",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "summary": "Audit workflow dependencies, critical paths and runner costs.",
+      "notes": "Separates static findings, timed observations and billed costs. Requires authorized GitHub data for runtime claims.",
+      "source_files": [
+        "ci-audit/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "design-taste",
+      "codex_slug": "design-taste",
+      "status": "ported",
+      "port_kind": "runtime-aware",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "summary": "Measure reference styles and verify them on a target specimen.",
+      "notes": "Uses available visual inspection tools and preserves the target layout, accessibility rules and approved design tokens.",
+      "source_files": [
+        "design-taste/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "digital-twin",
+      "codex_slug": "digital-twin",
+      "status": "ported",
+      "port_kind": "runtime-aware",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "summary": "Verify integration behavior against contract-checked local fakes.",
+      "notes": "Checks replay, timeouts and observed effects. The upstream receipt tool requires a separate installation.",
+      "source_files": [
+        "digital-twin/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "port",
+      "codex_slug": "port",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "summary": "Verify staged migrations against a reference revision.",
+      "notes": "Compares fixtures and side effects, checks base drift and separates inspection from integration actions.",
+      "source_files": [
+        "port/SKILL.md"
       ]
     }
   ]

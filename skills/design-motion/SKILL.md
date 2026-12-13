@@ -1,9 +1,23 @@
 ---
 name: design-motion
-description: Create and verify a looping motion study from an approved interface frame. Use for showcase loops, animated product stills and design-motion exports.
+description: Implement and verify motion in product controls and web pages, or export a looping study from an approved frame.
 ---
 
 # Design motion
+
+## Product and website motion
+
+Read the component and the project motion rules. Identify the trigger, purpose,
+and frequency. Keep high-frequency keyboard paths immediate. For a popover,
+anchor the transition at its trigger, allow interruption, and restore focus
+on dismissal. Keep content visible before script execution. Respect reduced
+motion and restrict hover effects to devices that support them.
+
+Check keyboard operation, rapid retriggering and intermediate frames at slow
+speed. Verify placement, clipping and continuity at the target size. Report
+which states you could observe.
+
+## Showcase loops
 
 Start with the approved still, target dimensions, and one interaction to show.
 Use the source design or running view to match type, imagery, layout, and
@@ -19,7 +33,7 @@ clipping. Check a render at the target size before adding motion.
    outside the moving region for overflow. Inspect the contact sheet for pops.
 4. Export the requested format after those checks pass or the user accepts a
    named exception. Report actual dimensions, duration, frame rate, and files.
-   If capture or encoding is unavailable, deliver the verified still or source
-   and name the missing step.
+   If capture or encoding is unavailable, report the missing step and ask
+   before substituting a different deliverable.
 
-[Upstream workflow and capture contract](https://github.com/garrytan/gstack/tree/76535826f5d50c721f95820f300037a3efe833a9/design-motion)
+[Upstream workflow and capture contract](https://github.com/garrytan/gstack/tree/526e27fbb46f55f4970826f44c03ac6ac882f265/design-motion)

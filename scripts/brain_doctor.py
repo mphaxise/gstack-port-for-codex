@@ -20,10 +20,13 @@ from gstack_port_for_codex.brain import (  # noqa: E402
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the health of the local Codex brain corpus.")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Print JSON output")
+    parser.add_argument("--brain-root", type=Path, default=REPO_ROOT / DEFAULT_BRAIN_ROOT)
+    parser.add_argument("--check-only", action="store_true", help="Inspect without creating directories")
     args = parser.parse_args()
 
-    brain_root = REPO_ROOT / DEFAULT_BRAIN_ROOT
-    ensure_brain_root(brain_root)
+    brain_root = args.brain_root.expanduser()
+    if not args.check_only:
+        ensure_brain_root(brain_root)
     stats = brain_stats(brain_root)
     errors = validate_brain(brain_root)
     report = {
