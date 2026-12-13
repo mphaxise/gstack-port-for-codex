@@ -323,7 +323,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "5008b287e47bf791132eedfebf66bdef11e9398c",
       "summary": "Single front door for saving thoughts or short artifacts into the local brain substrate.",
-      "notes": "Maps upstream `gbrain capture` to repo-local capture and ingest helpers, with upstream CLI use only when available.",
+      "notes": "Keep the local title contract and check for an existing record before writing.",
       "source_files": [
         "capture/SKILL.md"
       ]
@@ -491,7 +491,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "0b47afbf402a4e27a648bb9d131ce584461461ea",
       "summary": "Install or verify the local GBrain-style skill surface for Codex.",
-      "notes": "Adapts upstream install to idempotent local symlink verification without replacing non-repo skills; refreshed for the June 26 Codex install and drift-check pass.",
+      "notes": "Upstream removed the standalone skill. Retain the local ownership-aware installer.",
       "source_files": [
         "install/SKILL.md"
       ]
@@ -678,6 +678,110 @@
       "notes": "Preserves the source lookup sequence and asks with evidence when a conflict remains.",
       "source_files": [
         "resolve-before-asking/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "brain-ingest-gate",
+      "codex_slug": "brain-ingest-gate",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Check authority, source, identity and duplicate records before a write.",
+      "notes": "Check authority, source, identity and duplicate records before a write.",
+      "source_files": [
+        "brain-ingest-gate/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "brain-link-discipline",
+      "codex_slug": "brain-link-discipline",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Verify actual page locations before giving the reader a link.",
+      "notes": "Verify actual page locations before giving the reader a link.",
+      "source_files": [
+        "brain-link-discipline/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "measure-before-you-fix",
+      "codex_slug": "measure-before-you-fix",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Measure current lag and the failing step before changing a slow process.",
+      "notes": "Measure current lag and the failing step before changing a slow process.",
+      "source_files": [
+        "measure-before-you-fix/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "skill-autobench",
+      "codex_slug": "skill-autobench",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Use consented or synthetic test cases with positive and negative controls.",
+      "notes": "Use consented or synthetic test cases with positive and negative controls.",
+      "source_files": [
+        "skill-autobench/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "research-compendium",
+      "codex_slug": "research-compendium",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Link individual claims to source revisions and identify unresolved conflicts.",
+      "notes": "Link individual claims to source revisions and identify unresolved conflicts.",
+      "source_files": [
+        "research-compendium/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "context-audit",
+      "codex_slug": "context-audit",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Audit loaded instructions for duplicated guidance and stale assumptions without reading unrelated memory.",
+      "notes": "Audit loaded instructions for duplicated guidance and stale assumptions without reading unrelated memory.",
+      "source_files": [
+        "context-audit/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "correction-pipeline",
+      "codex_slug": "correction-pipeline",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Trace incorrect facts to their origin and verify that stale derivatives are caught.",
+      "notes": "Trace incorrect facts to their origin and verify that stale derivatives are caught.",
+      "source_files": [
+        "correction-pipeline/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "data-loss-gate",
+      "codex_slug": "data-loss-gate",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "summary": "Require a scoped preview and a demonstrated recovery path for destructive work.",
+      "notes": "Require a scoped preview and a demonstrated recovery path for destructive work.",
+      "source_files": [
+        "data-loss-gate/SKILL.md"
       ]
     }
   ]

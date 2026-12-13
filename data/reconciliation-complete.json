@@ -228,7 +228,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Runs office-hours when needed, then consolidates CEO and engineering review while calling out missing design and DX coverage explicitly."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keep planning and signoff in the current host. Apply the small-change scope check before multi-stage review."
         }
       ],
       "companion_resources": [],
@@ -237,7 +237,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Keep planning and signoff in the current host. Apply the small-change scope check before multi-stage review.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -373,6 +373,96 @@
       ],
       "decision": "adopted",
       "decision_reason": "Adapts personalized book reading while preserving copyright limits and requiring local brain evidence for user-specific claims. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:brain-ingest-gate",
+      "source_name": "gbrain",
+      "upstream_path": "skills/brain-ingest-gate/SKILL.md",
+      "local_path": "skills/brain-ingest-gate/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "cd6d8b94428696b3000a379da32ae746fee588918712b6c7d8095904ab606c79",
+        "current_upstream_sha256": "cd6d8b94428696b3000a379da32ae746fee588918712b6c7d8095904ab606c79",
+        "local_sha256": "0af592832e58b83898d334010945c2917e60328d1dd9a88a081bd839b427061b"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.17,
+        "current_upstream_percent": 1.17
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Check authority, source, identity and duplicate records before a write."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Check authority, source, identity and duplicate records before a write. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:brain-link-discipline",
+      "source_name": "gbrain",
+      "upstream_path": "skills/brain-link-discipline/SKILL.md",
+      "local_path": "skills/brain-link-discipline/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "84c0620f64e98ab6f92b209850b0262cbd23154dff620cac4faed8c9b242b4d9",
+        "current_upstream_sha256": "84c0620f64e98ab6f92b209850b0262cbd23154dff620cac4faed8c9b242b4d9",
+        "local_sha256": "3bb3cba18d1b3c8e954eafa61a81d1fece1594e445e1aeb3fe3b41b659227dd3"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.36,
+        "current_upstream_percent": 1.36
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Verify actual page locations before giving the reader a link."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Verify actual page locations before giving the reader a link. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -683,7 +773,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Watches the most important live signals after deployment and can hand recurring checks off to cron-scheduler."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Observe authorized endpoints using the available browser and service logs. Production changes need their own scope."
         }
       ],
       "companion_resources": [],
@@ -692,7 +782,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Observe authorized endpoints using the available browser and service logs. Production changes need their own scope.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -728,7 +818,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Maps upstream `gbrain capture` to repo-local capture and ingest helpers, with upstream CLI use only when available."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keep the local title contract and check for an existing record before writing."
         }
       ],
       "companion_resources": [],
@@ -737,7 +827,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The Codex file-backed capture adapter retains its reviewed 12-word title contract instead of importing the upstream 80-character ellipsis rule.",
+      "decision_reason": "Keep the local title contract and check for an existing record before writing.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -953,7 +1043,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Provides review, challenge, and consult modes as a deliberate second-pass analysis pattern inside the Codex environment."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: The current controller can review the diff directly. Avoid recursively invoking a second controller."
         }
       ],
       "companion_resources": [],
@@ -962,7 +1052,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "The current controller can review the diff directly. Avoid recursively invoking a second controller.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1104,6 +1194,51 @@
       }
     },
     {
+      "canonical_id": "skill:context-audit",
+      "source_name": "gbrain",
+      "upstream_path": "skills/context-audit/SKILL.md",
+      "local_path": "skills/context-audit/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "90d4436b8e6fb1bf08c1d3cb96eb240ea80542700cd71bc6d217843bd30420c4",
+        "current_upstream_sha256": "90d4436b8e6fb1bf08c1d3cb96eb240ea80542700cd71bc6d217843bd30420c4",
+        "local_sha256": "f9ced191d62068fd21550c233b3a86550e5d8c6ffc08209268dd80513534312f"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.46,
+        "current_upstream_percent": 1.46
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Audit loaded instructions for duplicated guidance and stale assumptions without reading unrelated memory."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Audit loaded instructions for duplicated guidance and stale assumptions without reading unrelated memory. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
       "canonical_id": "skill:context-restore",
       "source_name": "gstack",
       "upstream_path": "context-restore/SKILL.md",
@@ -1178,7 +1313,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the upstream replacement for checkpoint while keeping the existing checkpoint skill as a compatibility wrapper."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Store a branch-specific checkpoint with the next verification step. Keep session transcripts private."
         }
       ],
       "companion_resources": [],
@@ -1187,7 +1322,52 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Store a branch-specific checkpoint with the next verification step. Keep session transcripts private.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:correction-pipeline",
+      "source_name": "gbrain",
+      "upstream_path": "skills/correction-pipeline/SKILL.md",
+      "local_path": "skills/correction-pipeline/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "bd902e54e3127600ae01592e3e972d4354387923ae32da7b5f9d89c5dc3a930f",
+        "current_upstream_sha256": "bd902e54e3127600ae01592e3e972d4354387923ae32da7b5f9d89c5dc3a930f",
+        "local_sha256": "b12130c14c8931f546b24305500d3775f2f6cb0a7e5c13ee325f1ac1280aef4b"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.3,
+        "current_upstream_percent": 1.3
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Trace incorrect facts to their origin and verify that stale derivatives are caught."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Trace incorrect facts to their origin and verify that stale derivatives are caught. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1316,7 +1496,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the upstream CSO role into a Codex-native audit over trust boundaries, secret handling, supply chain, and deploy risk."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: The upstream directory was removed. Retain the local defensive review entry for existing callers."
         }
       ],
       "companion_resources": [],
@@ -1325,7 +1505,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "The upstream directory was removed. Retain the local defensive review entry for existing callers.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1422,6 +1602,51 @@
       }
     },
     {
+      "canonical_id": "skill:data-loss-gate",
+      "source_name": "gbrain",
+      "upstream_path": "skills/data-loss-gate/SKILL.md",
+      "local_path": "skills/data-loss-gate/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "5f9a6efaa92550eed744fc8a891852c8247e3d1a0899ad6582b3d2f116a0984a",
+        "current_upstream_sha256": "5f9a6efaa92550eed744fc8a891852c8247e3d1a0899ad6582b3d2f116a0984a",
+        "local_sha256": "fd09a4b8b61fb1f0d42aa72fba9ccf4c1c072fcddab6aa921499be2ea9c3e0d8"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.38,
+        "current_upstream_percent": 1.38
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Require a scoped preview and a demonstrated recovery path for destructive work."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Require a scoped preview and a demonstrated recovery path for destructive work. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
       "canonical_id": "skill:data-research",
       "source_name": "gbrain",
       "upstream_path": "skills/data-research/SKILL.md",
@@ -1496,7 +1721,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports upstream design-system direction setting into a Codex-native process for defining aesthetic, typography, color, spacing, and motion."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Use the project's design language and save a design file only when requested."
         }
       ],
       "companion_resources": [],
@@ -1505,7 +1730,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Use the project's design language and save a design file only when requested.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1541,7 +1766,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Turns an approved design direction into framework-native UI while staying responsive, content-aware, and production-minded."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Render against project components and validate the target viewport. Upstream builder assets remain optional."
         }
       ],
       "companion_resources": [],
@@ -1550,7 +1775,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Render against project components and validate the target viewport. Upstream builder assets remain optional.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1631,7 +1856,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Uses the best available evidence path to find visual or interaction issues, then fixes them or reports them explicitly."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Reproduce issues against the running view. Compare the same interaction before and after the fix."
         }
       ],
       "companion_resources": [],
@@ -1640,7 +1865,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Reproduce issues against the running view. Compare the same interaction before and after the fix.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1676,7 +1901,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Creates several distinct design directions and iterates on taste feedback without pretending minor color swaps are real exploration."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Use available image and rendering tools for explicitly requested variants. Record the chosen direction."
         }
       ],
       "companion_resources": [],
@@ -1685,7 +1910,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Use available image and rendering tools for explicitly requested variants. Record the chosen direction.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1766,7 +1991,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts the upstream DX audit into a Codex workflow that measures real onboarding friction and evidence-backed setup problems."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Trace a real onboarding task and report where a new developer first gets stuck."
         }
       ],
       "companion_resources": [],
@@ -1775,7 +2000,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Trace a real onboarding task and report where a new developer first gets stuck.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1811,7 +2036,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts the upstream Excalidraw/Mermaid artifact workflow to Codex-first Mermaid and optional local artifact generation."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keep editable diagram source and verify the exported asset with an available renderer."
         }
       ],
       "companion_resources": [],
@@ -1820,7 +2045,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Keep editable diagram source and verify the exported asset with an available renderer.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1901,7 +2126,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Complements document-release by creating documentation from code evidence before release-facing docs are checked."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Check documentation against tested entry points and respect the requested publication scope."
         }
       ],
       "companion_resources": [],
@@ -1910,7 +2135,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Check documentation against tested entry points and respect the requested publication scope.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -1946,7 +2171,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Updates only the docs affected by shipped changes and can save a durable release artifact through the reports pattern."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Map each release claim to the merged diff and identify incomplete documentation."
         }
       ],
       "companion_resources": [],
@@ -1955,7 +2180,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Map each release claim to the merged diff and identify incomplete documentation.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2427,7 +2652,7 @@
       "hashes": {
         "adopted_source_sha256": "c26acb34343652f411cc0b0ea9641f70b963f765e9f1459ad4a2cef08f5ba5fa",
         "current_upstream_sha256": "c26acb34343652f411cc0b0ea9641f70b963f765e9f1459ad4a2cef08f5ba5fa",
-        "local_sha256": "6152a5307dcb963ddb9f61c63b5230c5ddd908d81cad4332e7f372eb8eb621de"
+        "local_sha256": "772a032a6308af0e636b3adf4f5404b760fc034819e25318c89775692db5766f"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",
@@ -2576,7 +2801,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Reuses testing and maintenance patterns to summarize the most important repo health signals without fake precision."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Compare native check detection with repository commands before relying on health reports."
         }
       ],
       "companion_resources": [],
@@ -2585,7 +2810,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Compare native check detection with repository commands before relying on health reports.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2756,7 +2981,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts upstream install to idempotent local symlink verification without replacing non-repo skills; refreshed for the June 26 Codex install and drift-check pass."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Upstream removed the standalone skill. Retain the local ownership-aware installer."
         }
       ],
       "companion_resources": [],
@@ -2765,7 +2990,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "adopted",
-      "decision_reason": "Adapts upstream install to idempotent local symlink verification without replacing non-repo skills; refreshed for the June 26 Codex install and drift-check pass. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "decision_reason": "Upstream removed the standalone skill. Retain the local ownership-aware installer. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2801,7 +3026,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the upstream investigate discipline into a Codex-native investigate-analyze-hypothesize-implement loop with a no-blind-fixes guardrail."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Upstream retired this entry. Default to a focused reproducer and preserve the existing explicit alias."
         }
       ],
       "companion_resources": [],
@@ -2810,7 +3035,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Upstream retired this entry. Default to a focused reproducer and preserve the existing explicit alias.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2846,7 +3071,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the cleanup workflow with explicit guardrails around generated bridge files versus app-owned code."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Limit cleanup to the known debug bridge and require a project build after removal."
         }
       ],
       "companion_resources": [],
@@ -2855,7 +3080,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Limit cleanup to the known debug bridge and require a project build after removal.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2891,7 +3116,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts real-device upstream review to available simulator or device evidence and Apple-platform tooling."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Use evidence from the available target device. Report the screen sizes and states that were inspected."
         }
       ],
       "companion_resources": [],
@@ -2900,7 +3125,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Use evidence from the available target device. Report the screen sizes and states that were inspected.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2936,7 +3161,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the find-fix-verify loop while requiring reproducible evidence and available Apple build tooling."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Reproduce in the app, verify the fix and rerun the affected path. Keep physical-device results distinct."
         }
       ],
       "companion_resources": [],
@@ -2945,7 +3170,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Reproduce in the app, verify the fix and rerun the affected path. Keep physical-device results distinct.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -2981,7 +3206,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts live-device QA to Codex, XcodeBuildMCP, simulator, or device capabilities and distinguishes actual coverage."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Require a live simulator or device for interaction claims. The upstream device daemon is optional."
         }
       ],
       "companion_resources": [],
@@ -2990,7 +3215,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Require a live simulator or device for interaction claims. The upstream device daemon is optional.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3026,7 +3251,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports bridge regeneration with careful boundaries around generated debug files and production app code."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Compare bridge versions and local edits first. Run synchronization only on an authorized app."
         }
       ],
       "companion_resources": [],
@@ -3035,7 +3260,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Compare bridge versions and local edits first. Run synchronization only on an authorized app.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3071,7 +3296,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts landing and deploy verification into a Codex workflow that stops on failed CI, bad deploys, or unverified production health."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Verify the intended revision and target before any authorized deployment. Check the running version afterward."
         }
       ],
       "companion_resources": [],
@@ -3080,7 +3305,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Verify the intended revision and target before any authorized deployment. Check the running version afterward.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3116,7 +3341,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts workspace-aware landing status into a non-mutating Codex report over local git and available GitHub state."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Report the live queue and blocking checks read-only. Keep merges separately authorized."
         }
       ],
       "companion_resources": [],
@@ -3125,7 +3350,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Report the live queue and blocking checks read-only. Keep merges separately authorized.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3161,7 +3386,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keeps reusable project lessons in the repo's durable brain, reporting, and signal-capture patterns instead of a separate opaque memory layer."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Capture durable lessons only under the host's explicit memory controls."
         }
       ],
       "companion_resources": [],
@@ -3170,7 +3395,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Capture durable lessons only under the host's explicit memory controls.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3261,6 +3486,51 @@
       ],
       "decision": "adopted",
       "decision_reason": "Uses upstream make-pdf when installed and otherwise routes through available local document tooling without mutating source markdown. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:measure-before-you-fix",
+      "source_name": "gbrain",
+      "upstream_path": "skills/measure-before-you-fix/SKILL.md",
+      "local_path": "skills/measure-before-you-fix/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "83da63eb20b43d739c945dca7ede09525cbfe884aa500a7d9934e619b1ca950b",
+        "current_upstream_sha256": "83da63eb20b43d739c945dca7ede09525cbfe884aa500a7d9934e619b1ca950b",
+        "local_sha256": "96d3e7abe569ea057e3b438bafe0dff7d97c180900ea77b0ccc552d13090fdd3"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.78,
+        "current_upstream_percent": 1.78
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Measure current lag and the failing step before changing a slow process."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Measure current lag and the failing step before changing a slow process. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3447,6 +3717,51 @@
       }
     },
     {
+      "canonical_id": "skill:modernize",
+      "source_name": "gstack",
+      "upstream_path": "modernize/SKILL.md",
+      "local_path": "skills/modernize/SKILL.md",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "4d8d0612f256d68656331a9f47fa70cb82e35d2fd544d1cbeabbd35ad7b1046f",
+        "current_upstream_sha256": "4d8d0612f256d68656331a9f47fa70cb82e35d2fd544d1cbeabbd35ad7b1046f",
+        "local_sha256": "b189d322ac0d75a71efab8fdfc70c9d1acef21924931a8b8f3e6423b9907b73f"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.78,
+        "current_upstream_percent": 1.78
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Reassess whether an older PR still solves the current problem before rebasing."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Reassess whether an older PR still solves the current problem before rebasing. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
       "canonical_id": "skill:office-hours",
       "source_name": "gstack",
       "upstream_path": "office-hours/SKILL.md",
@@ -3476,7 +3791,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts YC-style office-hours questioning into a concise Codex-native discovery workflow with startup and builder modes."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Use a focused discovery question and validate the decisive assumption before proposing a build."
         }
       ],
       "companion_resources": [],
@@ -3485,7 +3800,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Use a focused discovery question and validate the decisive assumption before proposing a build.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3521,7 +3836,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Uses the best available browser runtime for a headed session and stays explicit about runtime limitations; refreshed in the June 26 runtime deepening pass."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Prefer a working host browser. Native browser startup needs its own executable and verified session."
         }
       ],
       "companion_resources": [],
@@ -3530,7 +3845,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Prefer a working host browser. Native browser startup needs its own executable and verified session.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3566,7 +3881,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts shared-browser and paired-agent coordination into a Codex-native ownership and runtime-coordination workflow."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Pairing introduces another actor and access to a live browser session. Require an explicit pairing request."
         }
       ],
       "companion_resources": [],
@@ -3575,7 +3890,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Pairing introduces another actor and access to a live browser session. Require an explicit pairing request.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3656,7 +3971,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Preserves the three upstream review modes with Codex-native questioning rules."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Evaluate the proposed scope against the outcome, alternatives and cost of delay."
         }
       ],
       "companion_resources": [
@@ -3668,7 +3983,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Evaluate the proposed scope against the outcome, alternatives and cost of delay.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3704,7 +4019,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Adapts the upstream design-plan critique into a concise Codex workflow that improves hierarchy, flow, and interaction quality before implementation."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Review the proposed interaction states against a concrete design brief before implementation."
         }
       ],
       "companion_resources": [],
@@ -3713,7 +4028,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Review the proposed interaction states against a concrete design brief before implementation.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3749,7 +4064,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the upstream DevEx planning lens into a Codex workflow around onboarding, time-to-value, and friction reduction."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Check the first usable path, failure recovery and documentation with an actual example."
         }
       ],
       "companion_resources": [],
@@ -3758,7 +4073,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Check the first usable path, failure recovery and documentation with an actual example.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3794,7 +4109,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Preserves scope challenge and section-by-section execution review."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Identify dependency order, recovery and verification requirements for the selected scope."
         }
       ],
       "companion_resources": [
@@ -3807,7 +4122,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Identify dependency order, recovery and verification requirements for the selected scope.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3843,7 +4158,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Captures recurring planning preferences around questions, explanation style, and scope choices as durable notes for future planning runs."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Treat user corrections as observations and keep lasting preference changes under user control."
         }
       ],
       "companion_resources": [],
@@ -3852,7 +4167,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Treat user corrections as observations and keep lasting preference changes under user control.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -3978,7 +4293,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: QA modes, issue taxonomy, and report template are ported; execution relies on browser tooling."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Run real interactions and verify repairs with equivalent evidence. Browser availability determines coverage."
         }
       ],
       "companion_resources": [
@@ -3990,7 +4305,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Run real interactions and verify repairs with equivalent evidence. Browser availability determines coverage.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4026,7 +4341,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Reuses the QA taxonomy and report structure while explicitly forbidding code edits or opportunistic fixes."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keep inspection read-only and report reproducible failures without edits."
         }
       ],
       "companion_resources": [],
@@ -4035,7 +4350,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Keep inspection read-only and report reproducible failures without edits.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4177,6 +4492,51 @@
       }
     },
     {
+      "canonical_id": "skill:research-compendium",
+      "source_name": "gbrain",
+      "upstream_path": "skills/research-compendium/SKILL.md",
+      "local_path": "skills/research-compendium/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "4c8a97ff8ca5f38afdd24aff40b0d61aedb5eb639b9dd082308fb887899b4329",
+        "current_upstream_sha256": "4c8a97ff8ca5f38afdd24aff40b0d61aedb5eb639b9dd082308fb887899b4329",
+        "local_sha256": "b587711491055c0547b6aa2976d5c93508a478c5404848ec9f5b6c110a652cca"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 2.03,
+        "current_upstream_percent": 2.03
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Link individual claims to source revisions and identify unresolved conflicts."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Link individual claims to source revisions and identify unresolved conflicts. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
       "canonical_id": "skill:resolve-before-asking",
       "source_name": "gbrain",
       "upstream_path": "skills/resolve-before-asking/SKILL.md",
@@ -4251,7 +4611,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Preserves time-window parsing, metrics, compare mode, and persistent-history expectations."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Compute trends from the chosen Git range and report gaps in history or team attribution."
         }
       ],
       "companion_resources": [
@@ -4263,7 +4623,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Compute trends from the chosen Git range and report gaps in history or team attribution.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4299,7 +4659,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the two-pass review flow and optional Greptile triage into Codex review conventions."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Review the complete diff against its base and cite reproducible behavior. External review needs authorization."
         }
       ],
       "companion_resources": [
@@ -4311,7 +4671,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Review the complete diff against its base and cite reproducible behavior. External review needs authorization.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4437,7 +4797,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the prototype-first scrape workflow into Codex browser/web tooling, with skillify handoff for repeated flows."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Extract the requested records from approved browser state. Restrict disclosure to the requested fields."
         }
       ],
       "companion_resources": [],
@@ -4446,7 +4806,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Extract the requested records from approved browser state. Restrict disclosure to the requested fields.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4574,7 +4934,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Makes the repo's production URL, deploy path, and health checks explicit before land-and-deploy runs."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: A deployment target, credentials and authorization must exist before configuration changes."
         }
       ],
       "companion_resources": [],
@@ -4583,7 +4943,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "A deployment target, credentials and authorization must exist before configuration changes.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4664,7 +5024,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keeps the release orchestration while making versioning and changelog steps conditional."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Bind test results to the actual revision and verify the remote result before reporting delivery."
         }
       ],
       "companion_resources": [
@@ -4676,7 +5036,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Bind test results to the actual revision and verify the remote result before reporting delivery.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -4722,6 +5082,51 @@
       ],
       "decision": "adopted",
       "decision_reason": "Adapted from always-on sidecar behavior into a deliberate local-brain capture flow backed by `scripts/brain_capture_signal.py`. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:skill-autobench",
+      "source_name": "gbrain",
+      "upstream_path": "skills/skill-autobench/SKILL.md",
+      "local_path": "skills/skill-autobench/SKILL.md",
+      "adopted_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "reviewed_commit": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "83690e3eaef72f4d41546ffd046468091f3f7f6f78ff2c051270ad8c40cfba28",
+        "current_upstream_sha256": "83690e3eaef72f4d41546ffd046468091f3f7f6f78ff2c051270ad8c40cfba28",
+        "local_sha256": "96505a30910c0c43a73e229bdbf5a7ef669829c1c37ea1db47db689a430b9a73"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.36,
+        "current_upstream_percent": 1.36
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Use consented or synthetic test cases with positive and negative controls."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Use consented or synthetic test cases with positive and negative controls. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -5031,7 +5436,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Ports the upstream spec flow without Claude plan-mode or automatic spawned-agent assumptions."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Record scope and verifiable acceptance criteria. Publishing a ticket is a separate action."
         }
       ],
       "companion_resources": [],
@@ -5040,7 +5445,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Record scope and verifiable acceptance criteria. Publishing a ticket is a separate action.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -5131,6 +5536,51 @@
       ],
       "decision": "adopted",
       "decision_reason": "Maps upstream sync behavior to repo-local brain checks, search verification, and non-destructive handling of untracked brain corpus files; refreshed for the June 26 Codex host audit. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
+      "adaptation_approval": {
+        "status": "approved",
+        "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
+      }
+    },
+    {
+      "canonical_id": "skill:test-audit",
+      "source_name": "gstack",
+      "upstream_path": "test-audit/SKILL.md",
+      "local_path": "skills/test-audit/SKILL.md",
+      "adopted_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "classifications": [
+        "host-adapted",
+        "condensed",
+        "intentionally-removed"
+      ],
+      "host_coupling": "codex-adapter",
+      "hashes": {
+        "adopted_source_sha256": "45342f89147e4e54e1a488cacd05428e4fcfedfcee0ca895f47e87f203232e65",
+        "current_upstream_sha256": "45342f89147e4e54e1a488cacd05428e4fcfedfcee0ca895f47e87f203232e65",
+        "local_sha256": "580873bd08d626e9da6080fa256fdc5a7c0888e7536f1b363a2f998288106521"
+      },
+      "retention": {
+        "basis": "normalized-nonblank-line-overlap",
+        "adopted_source_percent": 1.67,
+        "current_upstream_percent": 1.67
+      },
+      "intentional_removals": [
+        {
+          "category": "runtime-specific-invocation",
+          "reason": "Host-specific tool declarations, slash-command setup, hooks, and environment paths stay outside the portable Codex skill."
+        },
+        {
+          "category": "expanded-source-prose",
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Evaluate test value with evidence from real defects, coverage and failure controls."
+        }
+      ],
+      "companion_resources": [],
+      "validation": [
+        "python3 scripts/check_engineering_milestone.py",
+        "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
+      ],
+      "decision": "adopted",
+      "decision_reason": "Evaluate test value with evidence from real defects, coverage and failure controls. The local skill represents the portable behavior reviewed at the current upstream boundary; recorded removals keep host-specific detail out.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."
@@ -5348,7 +5798,7 @@
         },
         {
           "category": "expanded-source-prose",
-          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Combines upstream GStack scrape codification with the GBrain meta-skill pattern for this repo."
+          "reason": "The Codex adapter condenses repeated preambles and implementation detail while retaining reusable intent, workflow, and guardrails. Registry evidence: Keep one shared skill for both upstreams. Verify the recorded flow before authoring a reusable adapter."
         }
       ],
       "companion_resources": [],
@@ -5357,7 +5807,7 @@
         "python3 scripts/check_engineering_milestone.py --upstream --gstack-repo /path/to/gstack --gbrain-repo /path/to/gbrain"
       ],
       "decision": "reviewed-deferred",
-      "decision_reason": "The current mapped upstream delta is Claude Code question-preference hook wiring; the concise Codex adapter intentionally retains its host-native flow.",
+      "decision_reason": "Keep one shared skill for both upstreams. Verify the recorded flow before authoring a reusable adapter.",
       "adaptation_approval": {
         "status": "approved",
         "reason": "The reviewed Codex adaptation is accepted with its recorded intentional removals, companion resources, and validation commands."

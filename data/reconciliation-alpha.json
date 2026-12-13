@@ -29,7 +29,7 @@
       "hashes": {
         "adopted_source_sha256": "b77bab43d1db15b6019f34506a204bca9f5e9632d314b70075c26fd07b13b173",
         "current_upstream_sha256": "b77bab43d1db15b6019f34506a204bca9f5e9632d314b70075c26fd07b13b173",
-        "local_sha256": "6152a5307dcb963ddb9f61c63b5230c5ddd908d81cad4332e7f372eb8eb621de"
+        "local_sha256": "772a032a6308af0e636b3adf4f5404b760fc034819e25318c89775692db5766f"
       },
       "retention": {
         "basis": "normalized-nonblank-line-overlap",

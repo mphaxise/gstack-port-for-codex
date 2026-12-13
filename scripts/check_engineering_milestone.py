@@ -54,6 +54,7 @@ def build_checks(
             "canonical inventory",
             (python_executable, "scripts/build_skill_inventory.py", "--check"),
         ),
+        Check("upstream decisions", (python_executable, "scripts/check_upstream_review.py")),
         Check("repository registry", (python_executable, "scripts/validate_repo.py")),
         Check(
             "unit tests",
@@ -71,6 +72,11 @@ def build_checks(
     ]
 
     if gstack_repo is not None and gbrain_repo is not None:
+        checks.append(Check(
+            "upstream package inventory",
+            (python_executable, "scripts/check_upstream_review.py", "--gstack-repo", str(gstack_repo),
+             "--gbrain-repo", str(gbrain_repo)),
+        ))
         checks.append(
             Check(
                 "complete reconciliation integrity",

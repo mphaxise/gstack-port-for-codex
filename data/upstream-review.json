@@ -1,0 +1,742 @@
+{
+  "gstack": {
+    "revision": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+    "workflows": {
+      "autoplan": {
+        "decision": "adapt",
+        "reason": "Keep planning and signoff in the current host. Apply the small-change scope check before multi-stage review.",
+        "tree": "8afd16d08fb38c63340aad017ba335d36d98ccc1"
+      },
+      "benchmark": {
+        "decision": "host",
+        "reason": "Captures the best available load-time and resource-size signals and can save comparable benchmark reports over time.",
+        "tree": "81c709050c204b818eb4345576a02599aaedc6ef"
+      },
+      "benchmark-models": {
+        "decision": "host",
+        "reason": "Adapts upstream model comparison to whichever model CLIs or Codex paths are actually available locally, with no invented metrics.",
+        "tree": "683b62359d729f1a99936bb336a0f16d24760998"
+      },
+      "browse": {
+        "decision": "host",
+        "reason": "Select an available browser and verify actual interaction and capture capabilities.",
+        "tree": "7ac964ae660dfbb5548b7735eb66707868b02936"
+      },
+      "build-check": {
+        "decision": "retain",
+        "reason": "Keeps command discovery, trust boundaries and bounded retries. Uses repository checks when the upstream runner is absent.",
+        "tree": "b0329513c3b6c021107335398579dfe208d579c9"
+      },
+      "canary": {
+        "decision": "host",
+        "reason": "Observe authorized endpoints using the available browser and service logs. Production changes need their own scope.",
+        "tree": "53edb89acc5e15caf12143452e7af33ce2625772"
+      },
+      "captain": {
+        "decision": "hold",
+        "reason": "Requires a managed agent crew, work queues and branch coordination beyond the local controller.",
+        "tree": "128a0140bf59ce5e897ed4c3b956cf5413426a1a"
+      },
+      "careful": {
+        "decision": "retain",
+        "reason": "Warns before risky actions and pushes the user toward reversible changes wherever possible.",
+        "tree": "888b13226eabcf6ba511cc4495a11075f3dfa5e5"
+      },
+      "checkpoint": {
+        "decision": "alias",
+        "reason": "Uses timestamped reports or equivalent durable artifacts to capture branch state, open questions, and next actions for clean resumption."
+      },
+      "ci-audit": {
+        "decision": "host",
+        "reason": "Separates static findings, timed observations and billed costs. Requires authorized GitHub data for runtime claims.",
+        "tree": "d6f089ed296882c1687de0eab3b2c4727d5ae81a"
+      },
+      "codex": {
+        "decision": "adapt",
+        "reason": "The current controller can review the diff directly. Avoid recursively invoking a second controller.",
+        "tree": "60d56206e43d37a66434f563f1e4fe4907b08c03"
+      },
+      "connect-chrome": {
+        "decision": "alias",
+        "reason": "Treats connect-chrome requests as open-gstack-browser requests while staying honest about the actual runtime path available in Codex."
+      },
+      "context-restore": {
+        "decision": "retain",
+        "reason": "Adds the current upstream resume name while preserving guardrails around dirty worktrees and user-owned untracked files.",
+        "tree": "ad0acdf664abaf8cae11f5d16f8be4acb7afd0d4"
+      },
+      "context-save": {
+        "decision": "adapt",
+        "reason": "Store a branch-specific checkpoint with the next verification step. Keep session transcripts private.",
+        "tree": "c5df228a5d8b272dca8bf216d2e5eecf56340f54"
+      },
+      "cso": {
+        "decision": "legacy",
+        "reason": "The upstream directory was removed. Retain the local defensive review entry for existing callers."
+      },
+      "design-consultation": {
+        "decision": "adapt",
+        "reason": "Use the project's design language and save a design file only when requested.",
+        "tree": "4b6df95df4c12f3efc1e6cd2b289fe469137d445"
+      },
+      "design-html": {
+        "decision": "adapt",
+        "reason": "Render against project components and validate the target viewport. Upstream builder assets remain optional.",
+        "tree": "ffd060c8c8d5d5efdffd0f045121b06cbd099178"
+      },
+      "design-motion": {
+        "decision": "host",
+        "reason": "Distinguishes product interactions from exported loops and checks motion interruptions and accessibility.",
+        "tree": "38d20e5b26fa62c4966afd4a155e0a05c1c50df8"
+      },
+      "design-review": {
+        "decision": "host",
+        "reason": "Reproduce issues against the running view. Compare the same interaction before and after the fix.",
+        "tree": "34d17004d07a0c039e4b873418e89f7212470804"
+      },
+      "design-shotgun": {
+        "decision": "host",
+        "reason": "Use available image and rendering tools for explicitly requested variants. Record the chosen direction.",
+        "tree": "3df4234af7eda27ab0ee34e955f8e590d32cd4da"
+      },
+      "design-taste": {
+        "decision": "host",
+        "reason": "Uses available visual inspection tools and preserves the target layout, accessibility rules and approved design tokens.",
+        "tree": "275e523cde8d63c80dbfa07426c602e8a67e8c3c"
+      },
+      "deslop-shared-libs": {
+        "decision": "covered",
+        "reason": "Use review for duplicated code. Extract shared helpers only when callers have compatible behavior.",
+        "tree": "bf835d6d75822b5c7bb9638fa5af418b8c0c858c"
+      },
+      "devex-review": {
+        "decision": "adapt",
+        "reason": "Trace a real onboarding task and report where a new developer first gets stuck.",
+        "tree": "aa8c68a64f2155e9f597832f11e41d26db8e4b61"
+      },
+      "diagram": {
+        "decision": "adapt",
+        "reason": "Keep editable diagram source and verify the exported asset with an available renderer.",
+        "tree": "fcfa7e6e308fb6e2b324a30a9f12e4601a640af9"
+      },
+      "digital-twin": {
+        "decision": "host",
+        "reason": "Checks replay, timeouts and observed effects. The upstream receipt tool requires a separate installation.",
+        "tree": "1803bebf3aaa50627febb5a4fc7345f92f66021d"
+      },
+      "document-generate": {
+        "decision": "adapt",
+        "reason": "Check documentation against tested entry points and respect the requested publication scope.",
+        "tree": "53abf31dcd8b171e00556238b4255e07696f4b25"
+      },
+      "document-release": {
+        "decision": "adapt",
+        "reason": "Map each release claim to the merged diff and identify incomplete documentation.",
+        "tree": "4564bd09e3062995c87fbb8e952a3d31ec2a1ffb"
+      },
+      "eval-plan": {
+        "decision": "retain",
+        "reason": "Adds paired trials, an adverse-input control and separate infrastructure failure accounting.",
+        "tree": "1a85dc8a23b96230d15d2192138cd766a62b6bf7"
+      },
+      "freeze": {
+        "decision": "retain",
+        "reason": "Keeps edits inside an explicit path boundary until the user widens it or invokes unfreeze.",
+        "tree": "7d006f8c4cc20fff5722365d2f2e7129c4e88e3c"
+      },
+      "gstack": {
+        "decision": "retain",
+        "reason": "Routes the five December workflows directly while keeping legacy local reviews available.",
+        "tree": "fd91f94ca9fbe99585e8eb711ee26d735faa4489"
+      },
+      "gstack-upgrade": {
+        "decision": "retain",
+        "reason": "Resolves the actual checkout, release channel, lean loadout and active Codex definitions before claiming an upgrade.",
+        "tree": "0f947ae8074495dde14cc97e84dc6d1f4db7ddb0"
+      },
+      "guard": {
+        "decision": "retain",
+        "reason": "Applies the destructive-action discipline from careful together with the edit boundary from freeze.",
+        "tree": "915ea8086651d8beafa7c288054878d42fe9312b"
+      },
+      "health": {
+        "decision": "native-pilot",
+        "reason": "Compare native check detection with repository commands before relying on health reports.",
+        "tree": "75a2e92cb46a23e45d60e112afca879f56342c99"
+      },
+      "investigate": {
+        "decision": "legacy",
+        "reason": "Upstream retired this entry. Default to a focused reproducer and preserve the existing explicit alias."
+      },
+      "ios-clean": {
+        "decision": "host",
+        "reason": "Limit cleanup to the known debug bridge and require a project build after removal.",
+        "tree": "cd4e9fff4c92b3becfb4070c8769a02992943970"
+      },
+      "ios-design-review": {
+        "decision": "host",
+        "reason": "Use evidence from the available target device. Report the screen sizes and states that were inspected.",
+        "tree": "bfad9bf5fe7e1336135a6a6265357ea6d2505003"
+      },
+      "ios-fix": {
+        "decision": "host",
+        "reason": "Reproduce in the app, verify the fix and rerun the affected path. Keep physical-device results distinct.",
+        "tree": "ca089894a43dbb8769061bd5e1aa9231fb172747"
+      },
+      "ios-qa": {
+        "decision": "host",
+        "reason": "Require a live simulator or device for interaction claims. The upstream device daemon is optional.",
+        "tree": "4cbcaf41298b3f32c5eea40c3981635db6b385ed"
+      },
+      "ios-sync": {
+        "decision": "host",
+        "reason": "Compare bridge versions and local edits first. Run synchronization only on an authorized app.",
+        "tree": "a09413fd8f12b890af78ba0779549a0fcf3eb692"
+      },
+      "land-and-deploy": {
+        "decision": "host",
+        "reason": "Verify the intended revision and target before any authorized deployment. Check the running version afterward.",
+        "tree": "45c8a5d12a7477ae467e398012b1bc410dd55f35"
+      },
+      "landing-report": {
+        "decision": "adapt",
+        "reason": "Report the live queue and blocking checks read-only. Keep merges separately authorized.",
+        "tree": "93ede2dca04cb443f8bd6fddcb6479d9a71ad572"
+      },
+      "learn": {
+        "decision": "adapt",
+        "reason": "Capture durable lessons only under the host's explicit memory controls.",
+        "tree": "9325c1965cc83c453e6f82a042a0a016f1f0f28b"
+      },
+      "make-pdf": {
+        "decision": "host",
+        "reason": "Uses upstream make-pdf when installed and otherwise routes through available local document tooling without mutating source markdown.",
+        "tree": "736a47f6d07258056d5ae9c3b18db0eec906b15b"
+      },
+      "modernize": {
+        "decision": "adopt",
+        "reason": "Reassess whether an older PR still solves the current problem before rebasing.",
+        "tree": "5782a0b87c66da1619e4b205a7aa0a5531f95617"
+      },
+      "office-hours": {
+        "decision": "adapt",
+        "reason": "Use a focused discovery question and validate the decisive assumption before proposing a build.",
+        "tree": "175ebe25df1021f8ed0c45f41383b0881a3f8152"
+      },
+      "open-gstack-browser": {
+        "decision": "host",
+        "reason": "Prefer a working host browser. Native browser startup needs its own executable and verified session.",
+        "tree": "5aeb65e684e1c117a6e592d93533e9a942139fed"
+      },
+      "pair-agent": {
+        "decision": "hold",
+        "reason": "Pairing introduces another actor and access to a live browser session. Require an explicit pairing request.",
+        "tree": "f9f81b59d71284f8ef6785167e4cd5c971c4596c"
+      },
+      "plan-ceo-review": {
+        "decision": "adapt",
+        "reason": "Evaluate the proposed scope against the outcome, alternatives and cost of delay.",
+        "tree": "b07f7593941d57fb42906574168cb6c097614bae"
+      },
+      "plan-design-review": {
+        "decision": "adapt",
+        "reason": "Review the proposed interaction states against a concrete design brief before implementation.",
+        "tree": "b533e81b5adc16a2c71ba09d2fcd0085c3847707"
+      },
+      "plan-devex-review": {
+        "decision": "adapt",
+        "reason": "Check the first usable path, failure recovery and documentation with an actual example.",
+        "tree": "52485d371d29e986df52f8b810b7c24aec0b39bc"
+      },
+      "plan-eng-review": {
+        "decision": "adapt",
+        "reason": "Identify dependency order, recovery and verification requirements for the selected scope.",
+        "tree": "321aef9d67ce409ba75a42ab7e2a0fd8791a3444"
+      },
+      "plan-tune": {
+        "decision": "adapt",
+        "reason": "Treat user corrections as observations and keep lasting preference changes under user control.",
+        "tree": "4867ea985a1b1563a67d1e3e09bf288d3dfc09f1"
+      },
+      "port": {
+        "decision": "retain",
+        "reason": "Compares fixtures and side effects, checks base drift and separates inspection from integration actions.",
+        "tree": "93f7c538ff8727d7cdf9ad012e2f2214cb8a5a00"
+      },
+      "qa": {
+        "decision": "host",
+        "reason": "Run real interactions and verify repairs with equivalent evidence. Browser availability determines coverage.",
+        "tree": "6cedbbf00eb2f5743cfa08b12e0cef25dd113103"
+      },
+      "qa-only": {
+        "decision": "host",
+        "reason": "Keep inspection read-only and report reproducible failures without edits.",
+        "tree": "f717bb415401952b05e3706083a26ca720771ce2"
+      },
+      "retro": {
+        "decision": "adapt",
+        "reason": "Compute trends from the chosen Git range and report gaps in history or team attribution.",
+        "tree": "055da051c4e99c7ffee8bcf429aacd37be746f49"
+      },
+      "review": {
+        "decision": "adapt",
+        "reason": "Review the complete diff against its base and cite reproducible behavior. External review needs authorization.",
+        "tree": "96502169a13b9656958d493243e6e5a86a9dd764"
+      },
+      "runaway-stopper": {
+        "decision": "hold",
+        "reason": "Process termination and remote agent control require a specific active incident and owner.",
+        "tree": "a51b99c4b6bccc4d489c9668894c0e0d9d8d7eea"
+      },
+      "scrape": {
+        "decision": "host",
+        "reason": "Extract the requested records from approved browser state. Restrict disclosure to the requested fields.",
+        "tree": "bf6e25380daa231adfb1b18ca882642166a173c8"
+      },
+      "setup-browser-cookies": {
+        "decision": "host",
+        "reason": "Use a signed-in host session only with permission and verify the intended account.",
+        "tree": "d7bc04a340fd376782c433a954d44b87a2c2ce4e"
+      },
+      "setup-deploy": {
+        "decision": "hold",
+        "reason": "A deployment target, credentials and authorization must exist before configuration changes.",
+        "tree": "c6bd150497f1f327f13f275e8ee78e31ed5032bb"
+      },
+      "setup-gbrain": {
+        "decision": "retain",
+        "reason": "Identify the existing store and verify optional native tooling before configuring an integration.",
+        "tree": "ba9ab749219281ff730ba6a1b4856b2b06a23a19"
+      },
+      "ship": {
+        "decision": "adapt",
+        "reason": "Bind test results to the actual revision and verify the remote result before reporting delivery.",
+        "tree": "669c5fa0723050eea5606235316da82496bc7720"
+      },
+      "skillify": {
+        "decision": "adapt",
+        "reason": "Keep one shared skill for both upstreams. Verify the recorded flow before authoring a reusable adapter.",
+        "tree": "bd947d3778c473fefd6633df24d7ebda7416f2c8"
+      },
+      "spec": {
+        "decision": "adapt",
+        "reason": "Record scope and verifiable acceptance criteria. Publishing a ticket is a separate action.",
+        "tree": "1e2a690eafa9411aaa6b4aeb289f74570a01f19c"
+      },
+      "sync-gbrain": {
+        "decision": "retain",
+        "reason": "Check the intended source and compare revisions before writing any projection.",
+        "tree": "c05b7b5c203beb09986a35217ff131f72eb45350"
+      },
+      "test-audit": {
+        "decision": "adopt",
+        "reason": "Evaluate test value with evidence from real defects, coverage and failure controls.",
+        "tree": "69c35331120bcb18aceca3cde3f6e20fc3696b66"
+      },
+      "ubicloud": {
+        "decision": "hold",
+        "reason": "Cloud VM provisioning and billing require a chosen account and spend boundary.",
+        "tree": "bed0383f760be16c2aad7c3db779a312cee5bebc"
+      },
+      "unfreeze": {
+        "decision": "retain",
+        "reason": "Clears or widens the prior edit boundary explicitly so the current scope is no longer ambiguous.",
+        "tree": "abdf4541ab2cc0ad97517519bb2c17318a15f08c"
+      },
+      "write-skill": {
+        "decision": "covered",
+        "reason": "Use the host authoring skill or the namespaced GBrain authoring workflow.",
+        "tree": "e0f78097f38498b2f5479f79ac1b72c6802bb322"
+      }
+    }
+  },
+  "gbrain": {
+    "revision": "dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5",
+    "workflows": {
+      "academic-verify": {
+        "decision": "retain",
+        "reason": "Adapts upstream research verification to browse-first citation work with explicit verdicts and copyright-safe quoting.",
+        "tree": "5e5e9c883f349d47b23b6b0b6b3eac003be78186"
+      },
+      "archive-crawler": {
+        "decision": "retain",
+        "reason": "Ports archive discovery as sample-first, privacy-preserving local triage before any ingest occurs.",
+        "tree": "11dc1280f7fcc84aeadbb55ad2ca7340e40b28e3"
+      },
+      "article-enrichment": {
+        "decision": "retain",
+        "reason": "Adapts article enrichment to local brain pages, citations, short quotes, and cross-linking.",
+        "tree": "4b16693fd884ec251d3b332f9d2fcb3637a3efcf"
+      },
+      "ask-user": {
+        "decision": "retain",
+        "reason": "Ports the upstream decision-gating pattern into a concise Codex-native skill.",
+        "tree": "e8cae0cb5c6f370281fcb0d2b89d6b83a69053d6"
+      },
+      "blog-ingest": {
+        "decision": "covered",
+        "reason": "Use scoped article ingestion. Whole-feed ingestion requires its own selection and retention policy.",
+        "tree": "bfbbdf25f69bcce17f18f00c4ae164581afbe89b"
+      },
+      "book-mirror": {
+        "decision": "retain",
+        "reason": "Adapts personalized book reading while preserving copyright limits and requiring local brain evidence for user-specific claims.",
+        "tree": "bcf3bb765e0fd74c36fd1b65ff5763d04e57aba1"
+      },
+      "brain-ingest-gate": {
+        "decision": "adopt",
+        "reason": "Check authority, source, identity and duplicate records before a write.",
+        "tree": "33d398ee0846b066194ca213a2ef3988fe36adc9"
+      },
+      "brain-link-discipline": {
+        "decision": "adopt",
+        "reason": "Verify actual page locations before giving the reader a link.",
+        "tree": "c8c9cd58f8f2b2afaca54f5885b46f748860d125"
+      },
+      "brain-ops": {
+        "decision": "retain",
+        "reason": "Checks authorization, citations and stale compiled context after a correction. File-backed operations remain explicit.",
+        "tree": "0a46c12fc210b3eae8597366d06d9e4045c893f6"
+      },
+      "brain-pdf": {
+        "decision": "retain",
+        "reason": "Ports PDF generation for brain pages while keeping markdown as source of truth.",
+        "tree": "2f9c2288c50362df35bba34827471328fb419a9d"
+      },
+      "brain-taxonomist": {
+        "decision": "retain",
+        "reason": "Adapts active schema-pack filing into the repo's local brain folders while consulting real GBrain schema metadata when available.",
+        "tree": "a7efe89722477a7b932567a7d4c720e05094039d"
+      },
+      "briefing": {
+        "decision": "retain",
+        "reason": "Maps GBrain page lookups into Codex calendar, Gmail, local files, and explicit coverage-gap notes.",
+        "tree": "e894b93fe03c0f4aaa830cd6c4df1ff157eea5d5"
+      },
+      "bulk-ingestion": {
+        "decision": "hold",
+        "reason": "Validate source permissions, a small sample and rollback before corpus-wide writes.",
+        "tree": "05d2c037afd327c838439e8ee063bd17bc404576"
+      },
+      "capture": {
+        "decision": "adapt",
+        "reason": "Keep the local title contract and check for an existing record before writing.",
+        "tree": "1870da8b351162b7665edeaa8123ad286a08e460"
+      },
+      "chat-connectors": {
+        "decision": "hold",
+        "reason": "Live conversation synchronization would introduce continuous account access and retention.",
+        "tree": "7d4cb4cdf6eb1a846b074c53a19c85ad8f88804d"
+      },
+      "citation-fixer": {
+        "decision": "retain",
+        "reason": "Adapted into deterministic citation auditing and markup normalization via `scripts/brain_citations.py`.",
+        "tree": "1ed94f3976d8c9e64ab151ca7ce062be5c6e17c5"
+      },
+      "citation-graph-ingest": {
+        "decision": "covered",
+        "reason": "Use verified source links and the claim ledger. Typed graph import requires a separate schema decision.",
+        "tree": "9613a5668f66d580380531a0bc1d4434413b795d"
+      },
+      "cold-start": {
+        "decision": "retain",
+        "reason": "Adapts upstream day-one setup into local-first sample ingestion and smoke checks.",
+        "tree": "6a88eb85bbf3d3781cf7751707fb6cc1481527e8"
+      },
+      "company-brainify": {
+        "decision": "hold",
+        "reason": "A shared team corpus needs a separate audience, consent and sanitization review.",
+        "tree": "d5d87c618fb12118ca126f9db0ff48860534f6c8"
+      },
+      "concept-synthesis": {
+        "decision": "retain",
+        "reason": "Ports concept-tier synthesis while preserving provenance and requiring explicit approval before rewrites.",
+        "tree": "999fbfc972af61b529223cd9198caac153867f01"
+      },
+      "context-audit": {
+        "decision": "adopt",
+        "reason": "Audit loaded instructions for duplicated guidance and stale assumptions without reading unrelated memory.",
+        "tree": "bf98191ffae0e786fc02c58d64726623153ac2c1"
+      },
+      "conversation-archive": {
+        "decision": "hold",
+        "reason": "Transcript imports need explicit source selection and retention controls.",
+        "tree": "c18bcc2c67a847f6acf9f9b21acbbb155071026a"
+      },
+      "correction-pipeline": {
+        "decision": "adopt",
+        "reason": "Trace incorrect facts to their origin and verify that stale derivatives are caught.",
+        "tree": "6a5acdb1466366948bc7a968026552577acbb09f"
+      },
+      "cron-scheduler": {
+        "decision": "retain",
+        "reason": "Preserves thin prompts, staggering, quiet-hours thinking, and idempotent recurring work while mapping raw cron into Codex automation primitives.",
+        "tree": "533a368394e11275bb02eecc19d3187dbb4baa0a"
+      },
+      "cross-modal-review": {
+        "decision": "retain",
+        "reason": "Adapted into a second-pass review workflow using Codex-native review patterns and explicit disagreement reporting.",
+        "tree": "c78edcf319e51067ab0f5a5f9a4045d3683a5d9c"
+      },
+      "daily-task-manager": {
+        "decision": "retain",
+        "reason": "Maps brain task pages into a simpler Codex-side task tracker.",
+        "tree": "87e1f3210a9e61133e85a81c3f6db0da21d26e26"
+      },
+      "daily-task-prep": {
+        "decision": "retain",
+        "reason": "Use authorized connectors and local task state to prepare the day.",
+        "tree": "753d8e44dc71dd8e9461d82a24c5e6e7bc2cf423"
+      },
+      "data-loss-gate": {
+        "decision": "adopt",
+        "reason": "Require a scoped preview and a demonstrated recovery path for destructive work.",
+        "tree": "cf1221a55e999368b8b953fe56a0460abdc7f012"
+      },
+      "data-research": {
+        "decision": "retain",
+        "reason": "Adapted into a research-to-tracker workflow using files, reports, connectors, and explicit source archives.",
+        "tree": "1f55328bbd05298338fcc2809959953ea67eab90"
+      },
+      "db-repair": {
+        "decision": "hold",
+        "reason": "Postgres repair is inapplicable to the local file store and keyless pilot.",
+        "tree": "b8731a394cd459a3dbc93845afb76bc2abc5b2bf"
+      },
+      "draft-in-voice": {
+        "decision": "covered",
+        "reason": "Use caller-provided voice guidance and explicit source material for the intended audience.",
+        "tree": "7482bf258d7c29bf5c0a7b9d65f1a59be996b166"
+      },
+      "eiirp": {
+        "decision": "retain",
+        "reason": "Adapts Everything In Its Right Place to repo artifacts, reports, and the local brain substrate.",
+        "tree": "cb09ac598daf902c6eabce4eef9cbea0587c27c3"
+      },
+      "enrich": {
+        "decision": "retain",
+        "reason": "Adapted into file-backed page improvement with compiled-truth updates, timeline additions, and explicit citations.",
+        "tree": "0f67ef2a8f3b51c38ed02bb6f93471810263e945"
+      },
+      "fact-check": {
+        "decision": "retain",
+        "reason": "Requires source revision, locator and complete evidence checks before reporting a verified claim.",
+        "tree": "a1ffca762f946970d8d7245031c8b2374ad857ec"
+      },
+      "frontmatter-guard": {
+        "decision": "retain",
+        "reason": "Maps upstream frontmatter validation to read-first local checks and `brain_doctor.py`, with optional upstream CLI support when present.",
+        "tree": "feac90fbfb233fd19d419ca85f895587ce7cc23b"
+      },
+      "functional-area-resolver": {
+        "decision": "retain",
+        "reason": "Ports resolver compaction while preserving safety and discoverability.",
+        "tree": "8d7a8b2e387a0c95bc06b19251ac2c2167388eac"
+      },
+      "gbrain-advisor": {
+        "decision": "retain",
+        "reason": "Maps upstream advisor behavior to repo-local checks first, then optional upstream gbrain CLI read-only checks.",
+        "tree": "a584a0957603418bc535c8fe88d2c3d7b1304213"
+      },
+      "gbrain-upgrade": {
+        "decision": "retain",
+        "reason": "Checks build skew, supervisor ownership and actual tool availability after startup.",
+        "tree": "a453076f31223c45bd568ea8f3c328a5eb0299b9"
+      },
+      "google-loops": {
+        "decision": "covered",
+        "reason": "Use existing authorized mail and calendar reads. Additional background polling needs a purpose.",
+        "tree": "fdc07c442e4753ff66e6342126db3a2d15463c12"
+      },
+      "idea-ingest": {
+        "decision": "retain",
+        "reason": "Adapted into local-file ingest with preserved raw artifacts, author page updates, and explicit related-entity propagation.",
+        "tree": "c680e49bb76bf96bc06ed5d0b083e46579100ac1"
+      },
+      "idea-lineage": {
+        "decision": "retain",
+        "reason": "Adapts upstream graph/search tools to deterministic local brain_search and direct Markdown page reads.",
+        "tree": "7b5739242df215345d1ecb1534ec6c7f64d9cd72"
+      },
+      "ingest": {
+        "decision": "retain",
+        "reason": "Adapted into file-backed page creation and updates under `brain/` with category-based routing and explicit source handling.",
+        "tree": "175280bdfac6236e38861123d25eb1e2e8396330"
+      },
+      "install": {
+        "decision": "legacy",
+        "reason": "Upstream removed the standalone skill. Retain the local ownership-aware installer."
+      },
+      "maintain": {
+        "decision": "retain",
+        "reason": "Adapted into package-health and corpus-health maintenance using repo checks, targeted audits, and timestamped maintenance reports.",
+        "tree": "e651cdade687b340a275074002e1c91538640c08"
+      },
+      "mcp-access": {
+        "decision": "hold",
+        "reason": "Account administration changes grants. The local pilot provides only a narrow read surface.",
+        "tree": "642724bdd30c9bc017a1d40b449889ca677328b0"
+      },
+      "measure-before-you-fix": {
+        "decision": "adopt",
+        "reason": "Measure current lag and the failing step before changing a slow process.",
+        "tree": "180bcc6035181e597cb76d252ccc8108ee90a752"
+      },
+      "media-ingest": {
+        "decision": "retain",
+        "reason": "Adapted into text-bearing media ingest for artifacts already readable by Codex, with raw preservation and follow-on enrichment.",
+        "tree": "7569901e27fb6b8ea8bc6bdb89e3ecd69d8a5f71"
+      },
+      "meeting-ingestion": {
+        "decision": "retain",
+        "reason": "Adapted into file-backed meeting-page creation plus attendee and company backlink propagation via `scripts/brain_ingest_meeting.py`.",
+        "tree": "e5d5d1b6298a8f2144bc2832c693c4ccf4de2083"
+      },
+      "migrate": {
+        "decision": "retain",
+        "reason": "Adapted into a sample-first migration and verification workflow for Codex-side files or a future substrate.",
+        "tree": "a6d2948bf7e9054aace2baa8fb4a5e7e852507aa"
+      },
+      "minion-orchestrator": {
+        "decision": "host",
+        "reason": "Use bounded jobs with verifiable results and explicit delegation controls.",
+        "tree": "3aabe211ce26d556ea39269fc85c03782400fe36"
+      },
+      "perplexity-research": {
+        "decision": "retain",
+        "reason": "Adapts Perplexity-style research to local brain search plus browser-backed source citation.",
+        "tree": "e19f8e2786a8b7264e5a0597dcabd4afc61588af"
+      },
+      "postgres-adopt": {
+        "decision": "hold",
+        "reason": "A production engine migration needs backup evidence and a reason to leave the local store.",
+        "tree": "83d0da538f69ec811d60625e7dae3e47bc48282e"
+      },
+      "publish": {
+        "decision": "retain",
+        "reason": "Adapted into a file-based publishing and sharing workflow for reports, memos, and exported pages.",
+        "tree": "29c8b1e6d090628132743ca1d3cc625ad8c39c57"
+      },
+      "query": {
+        "decision": "retain",
+        "reason": "Reports degraded retrieval and checks the intended corpus before interpreting an empty result.",
+        "tree": "ccd006f5acbbad33433694c17de702c0e7879ceb"
+      },
+      "remote-mcp": {
+        "decision": "hold",
+        "reason": "Remote publication introduces an external access boundary and separate client grants.",
+        "tree": "0596d8ada0860bf99402d334982743c18c30df23"
+      },
+      "repo-architecture": {
+        "decision": "retain",
+        "reason": "Adapts upstream brain filing into package-architecture guidance for this repo.",
+        "tree": "c31b921a1c580ee2dd9d924d7c4e0f06cbefda64"
+      },
+      "reports": {
+        "decision": "retain",
+        "reason": "Adapts page-based report storage into file-based report storage inside or alongside the repo.",
+        "tree": "4b3078984ff16cb75c95478f7485d487bdfa6c69"
+      },
+      "research-compendium": {
+        "decision": "adopt",
+        "reason": "Link individual claims to source revisions and identify unresolved conflicts.",
+        "tree": "c2606cc1ed33a0658898c6deee0e5cc014c6a316"
+      },
+      "resolve-before-asking": {
+        "decision": "retain",
+        "reason": "Preserves the source lookup sequence and asks with evidence when a conflict remains.",
+        "tree": "c350ac935d265c88d50ec6b45ef6552c012bda3a"
+      },
+      "schema-author": {
+        "decision": "retain",
+        "reason": "Keeps schema changes small and compatible with the file-backed local substrate while preserving an upgrade path to upstream GBrain schema packs.",
+        "tree": "277cc343837b4bbe195aa0bae4b04580a38111b0"
+      },
+      "schema-unify": {
+        "decision": "retain",
+        "reason": "Ports the canonical-taxonomy migration playbook as an audit-first Codex workflow with explicit approval gates.",
+        "tree": "55c0dc70393164d403a4d6b7e85e6e8987e82b44"
+      },
+      "setup": {
+        "decision": "retain",
+        "reason": "Adapted into package setup, file conventions, and substrate-preparation guidance for Codex.",
+        "tree": "0e38941c7cd8766c4501b2953bb70fe6f93aa8f0"
+      },
+      "signal-detector": {
+        "decision": "retain",
+        "reason": "Adapted from always-on sidecar behavior into a deliberate local-brain capture flow backed by `scripts/brain_capture_signal.py`.",
+        "tree": "52e42f3c50a8a87b1b4e06334b0d4985552131e8"
+      },
+      "skill-autobench": {
+        "decision": "adopt",
+        "reason": "Use consented or synthetic test cases with positive and negative controls.",
+        "tree": "a9df1ef2883eccde2bc3f40f5133af536fae9d85"
+      },
+      "skill-creator": {
+        "decision": "retain",
+        "reason": "Namespaces the GBrain authoring workflow in Codex and keeps draft, check and activation distinct.",
+        "tree": "3cb881cdc0e68c168cb7deb7fb7c03fb806ea3c2"
+      },
+      "skill-optimizer": {
+        "decision": "retain",
+        "reason": "Adapts upstream SkillOpt into Codex-native benchmark-first editing without automatic external optimizer calls.",
+        "tree": "dd30dc49dd575a8cb2cba6c8a5822e1f0c3b1bc8"
+      },
+      "skillify": {
+        "decision": "retain",
+        "reason": "Shares the local skillify implementation with GStack while preserving the GBrain skill authoring lens.",
+        "tree": "96225ca6a1a3faec82ca50c7fbf2aa9b341ba853"
+      },
+      "skillpack-check": {
+        "decision": "retain",
+        "reason": "Checks active Codex packages against source and inspects corpus health without creating directories.",
+        "tree": "7d647ac549f6fab29741f1e8f92cf65083f3d2ea"
+      },
+      "skillpack-harvest": {
+        "decision": "retain",
+        "reason": "Ports skill harvesting with privacy review, provenance, routing, and validation steps.",
+        "tree": "56ed8e6d3fc968b6a0763ded0e44b6b44537e57b"
+      },
+      "smoke-test": {
+        "decision": "retain",
+        "reason": "Ports smoke testing to validation, unit tests, brain doctor, and local install checks.",
+        "tree": "4d2700499f702ee579861244a73692ad778f2c57"
+      },
+      "soul-audit": {
+        "decision": "retain",
+        "reason": "Adapted into a file-generating workflow for local identity, user, access, and cadence documents.",
+        "tree": "0d5ba68be6b0b10a154e16369ab1cf2672048067"
+      },
+      "storage-manifest": {
+        "decision": "hold",
+        "reason": "Object storage indexing requires an identified bucket and explicit retrieval scope.",
+        "tree": "acf87342136fa0767417bb0253387768dc93386a"
+      },
+      "strategic-reading": {
+        "decision": "retain",
+        "reason": "Adapts applied reading to local brain context and source-grounded strategic synthesis.",
+        "tree": "3215f552f26ebb145e854877956733a2e5b22bcc"
+      },
+      "testing": {
+        "decision": "retain",
+        "reason": "Maps upstream conformance checks onto this repo's registries, docs, and validation scripts.",
+        "tree": "368f86d6f9587d46e74ee59ed1b88f9a1c54cb14"
+      },
+      "two-tier-extraction": {
+        "decision": "hold",
+        "reason": "Large-corpus extraction needs a separately approved source set and processing budget.",
+        "tree": "bdf97a563482d4d339c21bb273577fc9ed4fc4a7"
+      },
+      "voice-note-ingest": {
+        "decision": "retain",
+        "reason": "Ports voice note routing into capture, taxonomy, and local brain conventions without paraphrasing preserved text.",
+        "tree": "c6c41a2e9c2dc8eb4e8a3a76ccee178048e9b479"
+      },
+      "webhook-transforms": {
+        "decision": "retain",
+        "reason": "Adapted into offline JSON payload replay, transform, and dead-letter handling through `scripts/brain_transform_event.py`.",
+        "tree": "ca4466c4e957114d053a463d188ff7d002b0e0c0"
+      }
+    }
+  }
+}

@@ -216,16 +216,8 @@ def _build_complete_record(
                 }
             )
 
-    if decision == "reviewed-deferred" and source_name == "gstack":
-        decision_reason = (
-            "The current mapped upstream delta is Claude Code question-preference hook "
-            "wiring; the concise Codex adapter intentionally retains its host-native flow."
-        )
-    elif decision == "reviewed-deferred" and source_slug == "capture":
-        decision_reason = (
-            "The Codex file-backed capture adapter retains its reviewed 12-word title "
-            "contract instead of importing the upstream 80-character ellipsis rule."
-        )
+    if decision == "reviewed-deferred":
+        decision_reason = adaptation_notes or "Keep the current adapter pending review."
     else:
         decision_reason = (
             f"{adaptation_notes} The local skill represents the portable behavior "
