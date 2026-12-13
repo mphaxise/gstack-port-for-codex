@@ -21,4 +21,4 @@ work. If the distinction changes the result, ask one question with the
 plausible match, its evidence, and what remains ambiguous. Write a durable
 relationship only when the evidence and the user's write scope support it.
 
-[Upstream lookup workflow](https://github.com/garrytan/gbrain/tree/a64fb58b9d407f4ee412249dbf4660b158f55f31/skills/resolve-before-asking)
+[Upstream lookup workflow](https://github.com/garrytan/gbrain/tree/dc6d6dab2a7ccd97541ad1d6acbb9e7fb59795b5/skills/resolve-before-asking)

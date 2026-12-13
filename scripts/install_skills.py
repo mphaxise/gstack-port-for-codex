@@ -13,6 +13,7 @@ import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = REPO_ROOT / "skills"
+BUNDLES = ("core", "extensions", "ports", "all")
 INSTALL_RECEIPT = ".gstack-port-for-codex-install.json"
 PACKAGE_ID = "mphaxise/gstack-port-for-codex"
 
@@ -76,9 +77,19 @@ def resolve_skills(
         raise ValueError("Choose --bundle or --skill, not both.")
 
     if requested:
-        slugs = requested
-    elif bundle == "core":
-        slugs = list(CORE_SKILLS)
+        # Keep the original CLI spelling while avoiding a collision with the
+        # skill-creator shipped in Codex's system catalog.
+        slugs = [
+            "gbrain-skill-creator" if slug == "skill-creator" else slug
+            for slug in requested
+        ]
+    elif bundle == "ports":
+        inventory = skills_root.parent / "data" / "canonical-skill-inventory.json"
+        entries = json.loads(inventory.read_text(encoding="utf-8"))["entries"]
+        slugs = [
+            entry["skill_name"] for entry in entries
+            if entry["source_name"] in {"gstack", "gbrain"}
+        ]
     elif bundle == "extensions":
         slugs = list(EXTENSION_SKILLS)
     elif bundle == "all":
@@ -183,7 +194,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--bundle",
-        choices=("core", "extensions", "all"),
+        choices=BUNDLES,
         help="Public bundle to install. Defaults to core.",
     )
     parser.add_argument(

@@ -19,7 +19,7 @@ from gstack_port_for_codex.registry import extract_frontmatter_keys  # noqa: E40
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="gstack-install-") as temp_dir:
         destination = Path(temp_dir) / "skills"
-        slugs = resolve_skills("core")
+        slugs = resolve_skills("all")
         installed = install_skills(destination, slugs)
         if len(installed) != len(slugs):
             print("Installer smoke test failed: incomplete install.")
@@ -40,7 +40,7 @@ def main() -> int:
             print("Installer smoke test failed: private delegation skill was installed.")
             return 1
 
-    print(f"Installer smoke test passed for {len(slugs)} core skills.")
+    print(f"Installer smoke test passed for {len(slugs)} packaged skills.")
     return 0
 
 

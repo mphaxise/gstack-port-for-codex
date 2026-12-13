@@ -1,6 +1,6 @@
 ---
 name: eiirp
-description: Everything In Its Right Place: organize outputs from a work session into the correct repo, report, or brain location.
+description: Organize the requested session outputs into their owning repositories, reports or brain locations.
 ---
 
 # EIIRP

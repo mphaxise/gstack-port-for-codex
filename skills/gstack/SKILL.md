@@ -7,11 +7,14 @@ description: Route broad GStack requests to Codex-native planning, review, QA, b
 
 Use this skill when the user asks for GStack generally, asks which GStack skill fits, or gives a broad planning/review/QA/shipping/debugging request.
 
-This port was reconciled against `garrytan/gstack` at commit
-`94993f74012782fd94416dd44b8314f6363a13a4`.
+This router adapts `garrytan/gstack` at commit
+`526e27fbb46f55f4970826f44c03ac6ac882f265`.
 
 ## Routing
 
+- Repository checks and fixes use `build-check`. GitHub Actions analysis uses `ci-audit`.
+- Staged migration uses `port`. Offline service integration tests use `digital-twin`.
+- Reference-based visual studies use `design-taste`.
 - Product or project framing: `office-hours`
 - Implementation plan review: `plan-eng-review`
 - Founder or strategy review: `plan-ceo-review`
@@ -35,7 +38,11 @@ This port was reconciled against `garrytan/gstack` at commit
 
 ## Codex Adaptation
 
-Codex already has explicit tool and skill discovery, so this router is a short dispatch layer rather than a shell preamble. It does not run telemetry, first-run activation scripts, or Claude-specific skill path checks.
+Route by the requested outcome. A URL alone can identify an API, document,
+or visual reference. Use a browser when the task needs one. Respect the
+current permission boundary and verify the requested deliverable before
+reporting completion. The local security review entry remains available
+for compatibility with earlier installations.
 
 ## Guardrails
 

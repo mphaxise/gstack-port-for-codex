@@ -1,6 +1,6 @@
 ---
 name: skillpack-check
-description: Health check for the local GStack/GBrain skillpack: repo validation, tests, Codex docs freshness, upstream drift, symlink install, brain doctor, and citations.
+description: Verify the installed GStack and GBrain packages, upstream revisions, Codex discovery and local corpus health.
 ---
 
 # Skillpack Check
@@ -19,7 +19,8 @@ Use this skill when the user asks whether the installed skillpack is healthy.
    - `python3 scripts/check_upstream_drift.py --map gbrain`
 5. Check local user skills under `~/.agents/skills`. Separate this package's
    receipted copies from shared symlinks and other user-owned skills.
-6. Run `brain_doctor.py` when the local brain substrate is in scope.
+   Compare the fresh enabled catalog with the source using `scripts/check_skill_catalog.py`.
+6. Run `python3 scripts/brain_doctor.py --check-only` when the local brain substrate is in scope.
 7. Run `brain_citations.py --verbose` when citation quality is in scope.
 8. Report pass/fail with exact gaps, separating repo health, local install health, upstream parity, and Codex-doc freshness.
 

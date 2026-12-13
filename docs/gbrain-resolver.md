@@ -42,7 +42,7 @@ This is the Codex-facing resolver view for the GBrain layer in this repo. It mir
 
 | Trigger | Skill |
 | --- | --- |
-| create a new GBrain-style skill | `skills/skill-creator/SKILL.md` |
+| create a new GBrain-style skill | `skills/gbrain-skill-creator/SKILL.md` |
 | tune a skill against benchmarks or examples | `skills/skill-optimizer/SKILL.md` |
 | validate the skill surface | `skills/testing/SKILL.md` |
 | where new files or future ports should live | `skills/repo-architecture/SKILL.md` |

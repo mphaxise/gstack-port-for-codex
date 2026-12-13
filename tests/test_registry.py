@@ -216,7 +216,7 @@ class RegistryTests(unittest.TestCase):
         skill_map = load_skill_map(REPO_ROOT / "data" / "skill-map.json")
         ported = [skill["codex_slug"] for skill in skill_map["skills"] if skill["status"] == "ported"]
 
-        self.assertEqual(len(ported), 58)
+        self.assertEqual(len(ported), 63)
         for slug in (
             "gstack",
             "office-hours",
@@ -243,6 +243,11 @@ class RegistryTests(unittest.TestCase):
             "plan-tune",
             "eval-plan",
             "design-motion",
+            "build-check",
+            "ci-audit",
+            "design-taste",
+            "digital-twin",
+            "port",
         ):
             self.assertIn(slug, ported)
 

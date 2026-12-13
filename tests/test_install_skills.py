@@ -20,6 +20,21 @@ class InstallSkillsTests(unittest.TestCase):
         self.assertIn("testing", slugs)
         self.assertNotIn("prescriptive" + "-opencode-" + "delegation", slugs)
 
+    def test_legacy_creator_request_selects_the_namespaced_package(self) -> None:
+        self.assertEqual(
+            resolve_skills(requested=["skill-creator", "gbrain-skill-creator"]),
+            ["gbrain-skill-creator"],
+        )
+
+    def test_ports_bundle_includes_both_maps_without_local_extensions(self) -> None:
+        names = resolve_skills("ports")
+        self.assertEqual(len(names), 117)
+        self.assertEqual(names.count("skillify"), 1)
+        self.assertIn("design-taste", names)
+        self.assertIn("brain-ops", names)
+        self.assertNotIn("skill-creator", names)
+        self.assertNotIn("accessibility-review", names)
+
     def test_extensions_bundle_is_public_only(self) -> None:
         slugs = resolve_skills("extensions")
         self.assertEqual(len(slugs), 7)
