@@ -12,6 +12,12 @@ This router adapts `garrytan/gstack` at commit
 
 ## Routing
 
+- Reassess an older PR with `modernize` and check test value with `test-audit`.
+- Inspect instruction drift with `context-audit` and time a stale operation with `measure-before-you-fix`.
+- For a skill regression suite choose `skill-autobench`. For a sourced research record choose `research-compendium`.
+- Check ingestion with `brain-ingest-gate` and page destinations with `brain-link-discipline`.
+- Trace corrected claims with `correction-pipeline`. Preview destructive work with `data-loss-gate`.
+
 - Repository checks and fixes use `build-check`. GitHub Actions analysis uses `ci-audit`.
 - Staged migration uses `port`. Offline service integration tests use `digital-twin`.
 - Reference-based visual studies use `design-taste`.

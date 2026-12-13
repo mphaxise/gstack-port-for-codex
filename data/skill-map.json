@@ -18,7 +18,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Product and project framing workflow for ideas before plan review.",
-      "notes": "Adapts YC-style office-hours questioning into a concise Codex-native discovery workflow with startup and builder modes.",
+      "notes": "Use a focused discovery question and validate the decisive assumption before proposing a build.",
       "source_files": [
         "office-hours/SKILL.md"
       ]
@@ -29,7 +29,7 @@
       "status": "ported",
       "port_kind": "native",
       "summary": "Founder-style plan review ported into concise Codex skill form.",
-      "notes": "Preserves the three upstream review modes with Codex-native questioning rules.",
+      "notes": "Evaluate the proposed scope against the outcome, alternatives and cost of delay.",
       "source_files": [
         "plan-ceo-review/SKILL.md"
       ]
@@ -40,7 +40,7 @@
       "status": "ported",
       "port_kind": "native",
       "summary": "Engineering execution review and architecture hardening.",
-      "notes": "Preserves scope challenge and section-by-section execution review.",
+      "notes": "Identify dependency order, recovery and verification requirements for the selected scope.",
       "source_files": [
         "plan-eng-review/SKILL.md"
       ]
@@ -52,7 +52,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Automatic planning pipeline over the current Codex port surface.",
-      "notes": "Runs office-hours when needed, then consolidates CEO and engineering review while calling out missing design and DX coverage explicitly.",
+      "notes": "Keep planning and signoff in the current host. Apply the small-change scope check before multi-stage review.",
       "source_files": [
         "autoplan/SKILL.md"
       ]
@@ -63,7 +63,7 @@
       "status": "ported",
       "port_kind": "workflow-adapted",
       "summary": "Pre-landing PR review with structural issue detection.",
-      "notes": "Ports the two-pass review flow and optional Greptile triage into Codex review conventions.",
+      "notes": "Review the complete diff against its base and cite reproducible behavior. External review needs authorization.",
       "source_files": [
         "review/SKILL.md",
         "review/references/checklist.md",
@@ -76,7 +76,7 @@
       "status": "ported",
       "port_kind": "workflow-adapted",
       "summary": "Release engineer workflow for sync, test, push, and PR creation.",
-      "notes": "Keeps the release orchestration while making versioning and changelog steps conditional.",
+      "notes": "Bind test results to the actual revision and verify the remote result before reporting delivery.",
       "source_files": [
         "ship/SKILL.md"
       ]
@@ -100,7 +100,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Root-cause-first debugging workflow.",
-      "notes": "Ports the upstream investigate discipline into a Codex-native investigate-analyze-hypothesize-implement loop with a no-blind-fixes guardrail.",
+      "notes": "Upstream retired this entry. Default to a focused reproducer and preserve the existing explicit alias.",
       "source_files": [
         "investigate/SKILL.md"
       ]
@@ -111,7 +111,7 @@
       "status": "ported",
       "port_kind": "runtime-aware",
       "summary": "Systematic diff-aware QA workflow.",
-      "notes": "QA modes, issue taxonomy, and report template are ported; execution relies on browser tooling.",
+      "notes": "Run real interactions and verify repairs with equivalent evidence. Browser availability determines coverage.",
       "source_files": [
         "qa/SKILL.md",
         "qa/references/issue-taxonomy.md",
@@ -125,7 +125,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Report-only QA workflow with no code changes.",
-      "notes": "Reuses the QA taxonomy and report structure while explicitly forbidding code edits or opportunistic fixes.",
+      "notes": "Keep inspection read-only and report reproducible failures without edits.",
       "source_files": [
         "qa-only/SKILL.md",
         "qa/references/issue-taxonomy.md",
@@ -150,7 +150,7 @@
       "status": "ported",
       "port_kind": "workflow-adapted",
       "summary": "Team-aware engineering retrospective workflow.",
-      "notes": "Preserves time-window parsing, metrics, compare mode, and persistent-history expectations.",
+      "notes": "Compute trends from the chosen Git range and report gaps in history or team attribution.",
       "source_files": [
         "retro/SKILL.md"
       ]
@@ -162,7 +162,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Pre-implementation design review for planned user-facing work.",
-      "notes": "Adapts the upstream design-plan critique into a concise Codex workflow that improves hierarchy, flow, and interaction quality before implementation.",
+      "notes": "Review the proposed interaction states against a concrete design brief before implementation.",
       "source_files": [
         "plan-design-review/SKILL.md"
       ]
@@ -174,7 +174,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Pre-implementation developer-experience review for developer-facing plans.",
-      "notes": "Ports the upstream DevEx planning lens into a Codex workflow around onboarding, time-to-value, and friction reduction.",
+      "notes": "Check the first usable path, failure recovery and documentation with an actual example.",
       "source_files": [
         "plan-devex-review/SKILL.md"
       ]
@@ -186,7 +186,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Live design audit and polish workflow for implemented UI.",
-      "notes": "Uses the best available evidence path to find visual or interaction issues, then fixes them or reports them explicitly.",
+      "notes": "Reproduce issues against the running view. Compare the same interaction before and after the fix.",
       "source_files": [
         "design-review/SKILL.md"
       ]
@@ -198,7 +198,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Live developer-experience audit for docs, setup, and onboarding.",
-      "notes": "Adapts the upstream DX audit into a Codex workflow that measures real onboarding friction and evidence-backed setup problems.",
+      "notes": "Trace a real onboarding task and report where a new developer first gets stuck.",
       "source_files": [
         "devex-review/SKILL.md"
       ]
@@ -210,7 +210,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Design-system and visual-direction consultation workflow.",
-      "notes": "Ports upstream design-system direction setting into a Codex-native process for defining aesthetic, typography, color, spacing, and motion.",
+      "notes": "Use the project's design language and save a design file only when requested.",
       "source_files": [
         "design-consultation/SKILL.md"
       ]
@@ -222,7 +222,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Rapid multi-variant design exploration workflow.",
-      "notes": "Creates several distinct design directions and iterates on taste feedback without pretending minor color swaps are real exploration.",
+      "notes": "Use available image and rendering tools for explicitly requested variants. Record the chosen direction.",
       "source_files": [
         "design-shotgun/SKILL.md"
       ]
@@ -234,7 +234,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Design-to-implementation workflow for real UI code.",
-      "notes": "Turns an approved design direction into framework-native UI while staying responsive, content-aware, and production-minded.",
+      "notes": "Render against project components and validate the target viewport. Upstream builder assets remain optional.",
       "source_files": [
         "design-html/SKILL.md"
       ]
@@ -246,7 +246,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Post-ship documentation sync workflow.",
-      "notes": "Updates only the docs affected by shipped changes and can save a durable release artifact through the reports pattern.",
+      "notes": "Map each release claim to the merged diff and identify incomplete documentation.",
       "source_files": [
         "document-release/SKILL.md"
       ]
@@ -258,7 +258,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Deployment-configuration capture for later automated release work.",
-      "notes": "Makes the repo's production URL, deploy path, and health checks explicit before land-and-deploy runs.",
+      "notes": "A deployment target, credentials and authorization must exist before configuration changes.",
       "source_files": [
         "setup-deploy/SKILL.md"
       ]
@@ -270,7 +270,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Merge-and-verify release workflow through production checks.",
-      "notes": "Adapts landing and deploy verification into a Codex workflow that stops on failed CI, bad deploys, or unverified production health.",
+      "notes": "Verify the intended revision and target before any authorized deployment. Check the running version afterward.",
       "source_files": [
         "land-and-deploy/SKILL.md"
       ]
@@ -294,7 +294,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Post-deploy live monitoring workflow.",
-      "notes": "Watches the most important live signals after deployment and can hand recurring checks off to cron-scheduler.",
+      "notes": "Observe authorized endpoints using the available browser and service logs. Production changes need their own scope.",
       "source_files": [
         "canary/SKILL.md"
       ]
@@ -306,7 +306,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Security audit workflow with concrete exploit-oriented findings.",
-      "notes": "Ports the upstream CSO role into a Codex-native audit over trust boundaries, secret handling, supply chain, and deploy risk.",
+      "notes": "The upstream directory was removed. Retain the local defensive review entry for existing callers.",
       "source_files": [
         "cso/SKILL.md"
       ]
@@ -318,7 +318,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Codebase health-check workflow across real repo signals.",
-      "notes": "Reuses testing and maintenance patterns to summarize the most important repo health signals without fake precision.",
+      "notes": "Compare native check detection with repository commands before relying on health reports.",
       "source_files": [
         "health/SKILL.md"
       ]
@@ -330,7 +330,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Project-learning management workflow.",
-      "notes": "Keeps reusable project lessons in the repo's durable brain, reporting, and signal-capture patterns instead of a separate opaque memory layer.",
+      "notes": "Capture durable lessons only under the host's explicit memory controls.",
       "source_files": [
         "learn/SKILL.md"
       ]
@@ -420,7 +420,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Independent second-opinion workflow.",
-      "notes": "Provides review, challenge, and consult modes as a deliberate second-pass analysis pattern inside the Codex environment.",
+      "notes": "The current controller can review the diff directly. Avoid recursively invoking a second controller.",
       "source_files": [
         "codex/SKILL.md"
       ]
@@ -432,7 +432,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Multi-agent collaboration workflow for paired execution.",
-      "notes": "Adapts shared-browser and paired-agent coordination into a Codex-native ownership and runtime-coordination workflow.",
+      "notes": "Pairing introduces another actor and access to a live browser session. Require an explicit pairing request.",
       "source_files": [
         "pair-agent/SKILL.md"
       ]
@@ -444,7 +444,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Visible-browser launch workflow.",
-      "notes": "Uses the best available browser runtime for a headed session and stays explicit about runtime limitations; refreshed in the June 26 runtime deepening pass.",
+      "notes": "Prefer a working host browser. Native browser startup needs its own executable and verified session.",
       "source_files": [
         "open-gstack-browser/SKILL.md"
       ]
@@ -473,7 +473,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Planning-preference tuning workflow.",
-      "notes": "Captures recurring planning preferences around questions, explanation style, and scope choices as durable notes for future planning runs.",
+      "notes": "Treat user corrections as observations and keep lasting preference changes under user control.",
       "source_files": [
         "plan-tune/SKILL.md"
       ]
@@ -509,7 +509,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Save working context, decisions, git state, and next steps for future sessions.",
-      "notes": "Ports the upstream replacement for checkpoint while keeping the existing checkpoint skill as a compatibility wrapper.",
+      "notes": "Store a branch-specific checkpoint with the next verification step. Keep session transcripts private.",
       "source_files": [
         "context-save/SKILL.md"
       ]
@@ -533,7 +533,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Generate or refresh missing project documentation using a Diataxis-style split.",
-      "notes": "Complements document-release by creating documentation from code evidence before release-facing docs are checked.",
+      "notes": "Check documentation against tested entry points and respect the requested publication scope.",
       "source_files": [
         "document-generate/SKILL.md"
       ]
@@ -557,7 +557,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Remove GStack iOS debug bridge artifacts from an iOS app.",
-      "notes": "Ports the cleanup workflow with explicit guardrails around generated bridge files versus app-owned code.",
+      "notes": "Limit cleanup to the known debug bridge and require a project build after removal.",
       "source_files": [
         "ios-clean/SKILL.md"
       ]
@@ -569,7 +569,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Visual design audit workflow for iOS apps.",
-      "notes": "Adapts real-device upstream review to available simulator or device evidence and Apple-platform tooling.",
+      "notes": "Use evidence from the available target device. Report the screen sizes and states that were inspected.",
       "source_files": [
         "ios-design-review/SKILL.md"
       ]
@@ -581,7 +581,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Evidence-first iOS bug fixing workflow.",
-      "notes": "Ports the find-fix-verify loop while requiring reproducible evidence and available Apple build tooling.",
+      "notes": "Reproduce in the app, verify the fix and rerun the affected path. Keep physical-device results distinct.",
       "source_files": [
         "ios-fix/SKILL.md"
       ]
@@ -593,7 +593,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Structured QA workflow for iOS apps.",
-      "notes": "Adapts live-device QA to Codex, XcodeBuildMCP, simulator, or device capabilities and distinguishes actual coverage.",
+      "notes": "Require a live simulator or device for interaction claims. The upstream device daemon is optional.",
       "source_files": [
         "ios-qa/SKILL.md"
       ]
@@ -605,7 +605,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Refresh GStack iOS debug bridge artifacts.",
-      "notes": "Ports bridge regeneration with careful boundaries around generated debug files and production app code.",
+      "notes": "Compare bridge versions and local edits first. Run synchronization only on an authorized app.",
       "source_files": [
         "ios-sync/SKILL.md"
       ]
@@ -617,7 +617,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Read-only landing queue and release slot report.",
-      "notes": "Adapts workspace-aware landing status into a non-mutating Codex report over local git and available GitHub state.",
+      "notes": "Report the live queue and blocking checks read-only. Keep merges separately authorized.",
       "source_files": [
         "landing-report/SKILL.md"
       ]
@@ -641,7 +641,7 @@
       "port_kind": "runtime-aware",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Read-only structured data extraction from web pages.",
-      "notes": "Ports the prototype-first scrape workflow into Codex browser/web tooling, with skillify handoff for repeated flows.",
+      "notes": "Extract the requested records from approved browser state. Restrict disclosure to the requested fields.",
       "source_files": [
         "scrape/SKILL.md"
       ]
@@ -653,7 +653,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Codify a proven workflow or scrape into a durable skill.",
-      "notes": "Combines upstream GStack scrape codification with the GBrain meta-skill pattern for this repo.",
+      "notes": "Keep one shared skill for both upstreams. Verify the recorded flow before authoring a reusable adapter.",
       "source_files": [
         "skillify/SKILL.md"
       ]
@@ -678,7 +678,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Diagram generation workflow for architecture, flows, and editable diagram sources.",
-      "notes": "Adapts the upstream Excalidraw/Mermaid artifact workflow to Codex-first Mermaid and optional local artifact generation.",
+      "notes": "Keep editable diagram source and verify the exported asset with an available renderer.",
       "source_files": [
         "diagram/SKILL.md"
       ]
@@ -690,7 +690,7 @@
       "port_kind": "workflow-adapted",
       "source_commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
       "summary": "Spec and issue-writing workflow for turning vague intent into executable implementation briefs.",
-      "notes": "Ports the upstream spec flow without Claude plan-mode or automatic spawned-agent assumptions.",
+      "notes": "Record scope and verifiable acceptance criteria. Publishing a ticket is a separate action.",
       "source_files": [
         "spec/SKILL.md"
       ]
@@ -784,6 +784,32 @@
       "notes": "Compares fixtures and side effects, checks base drift and separates inspection from integration actions.",
       "source_files": [
         "port/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "modernize",
+      "codex_slug": "modernize",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "summary": "Reassess whether an older PR still solves the current problem before rebasing.",
+      "notes": "Reassess whether an older PR still solves the current problem before rebasing.",
+      "source_files": [
+        "modernize/SKILL.md"
+      ]
+    },
+    {
+      "upstream_slug": "test-audit",
+      "codex_slug": "test-audit",
+      "status": "ported",
+      "port_kind": "workflow-adapted",
+      "source_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "reviewed_commit": "526e27fbb46f55f4970826f44c03ac6ac882f265",
+      "summary": "Evaluate test value with evidence from real defects, coverage and failure controls.",
+      "notes": "Evaluate test value with evidence from real defects, coverage and failure controls.",
+      "source_files": [
+        "test-audit/SKILL.md"
       ]
     }
   ]

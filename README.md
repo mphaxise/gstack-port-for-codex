@@ -6,17 +6,18 @@ This repository started as a port of [GStack](https://github.com/garrytan/gstack
 
 | Layer | What it contributes | Current registry |
 | --- | --- | ---: |
-| **GStack** | Planning, design, review, debugging, QA, release, and engineering workflows | [63 ports](data/skill-map.json) |
-| **GBrain** | Capture, research, ingestion, daily operations, local memory, and knowledge maintenance | [55 ports](data/gbrain-skill-map.json) |
+| **GStack** | Planning, design, review, debugging, QA, release, and engineering workflows | [65 ports](data/skill-map.json) |
+| **GBrain** | Capture, research, ingestion, daily operations, local memory, and knowledge maintenance | [63 ports](data/gbrain-skill-map.json) |
 | **Praneet extensions** | Responsible design, accessibility, research synthesis, design leadership, market judgment, and outcome learning | [7 extensions](data/praneet-skill-map.json) |
 | **Impeccable integration** | Project-aware design quality, optional deterministic checks, critique evidence, and external live-mode routing | [capability map](data/impeccable-capability-map.json) |
 
 ## What changed from upstream
 
-The [December 12 review](docs/astra-63.md) adds five GStack workflows,
-updates GBrain retrieval and correction handling, and checks the definitions
-that Codex actually loads. The two upstream maps now cover 117 distinct
-packages. Both track `skillify` through one installed definition.
+The [runtime review](docs/runtime-review.md) covers all 142 direct upstream
+entry points plus five compatibility routes. The port includes 127 distinct
+workflows across 128 mapped entries. Both maps use the same `skillify`
+definition. Ten new workflows cover test value, older pull requests,
+knowledge quality, research and evaluation.
 
 - **Codex-native skills:** upstream commands were rewritten as focused `SKILL.md` workflows with Codex-oriented invocation and outputs.
 - **Explicit runtime boundaries:** browser, automation, subagent, permission, and external-tool dependencies carry specific availability labels.

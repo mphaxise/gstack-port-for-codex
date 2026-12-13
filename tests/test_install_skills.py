@@ -28,7 +28,7 @@ class InstallSkillsTests(unittest.TestCase):
 
     def test_ports_bundle_includes_both_maps_without_local_extensions(self) -> None:
         names = resolve_skills("ports")
-        self.assertEqual(len(names), 117)
+        self.assertEqual(len(names), 127)
         self.assertEqual(names.count("skillify"), 1)
         self.assertIn("design-taste", names)
         self.assertIn("brain-ops", names)

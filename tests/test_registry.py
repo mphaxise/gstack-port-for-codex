@@ -216,7 +216,7 @@ class RegistryTests(unittest.TestCase):
         skill_map = load_skill_map(REPO_ROOT / "data" / "skill-map.json")
         ported = [skill["codex_slug"] for skill in skill_map["skills"] if skill["status"] == "ported"]
 
-        self.assertEqual(len(ported), 63)
+        self.assertEqual(len(ported), 65)
         for slug in (
             "gstack",
             "office-hours",
@@ -255,8 +255,8 @@ class RegistryTests(unittest.TestCase):
         skill_map = load_skill_map(REPO_ROOT / "data" / "gbrain-skill-map.json")
         ported = [skill for skill in skill_map["skills"] if skill["status"] == "ported"]
 
-        self.assertEqual(len(skill_map["skills"]), 55)
-        self.assertEqual(len(ported), 55)
+        self.assertEqual(len(skill_map["skills"]), 63)
+        self.assertEqual(len(ported), 63)
         for slug in (
             "capture",
             "gbrain-advisor",
